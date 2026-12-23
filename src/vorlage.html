@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markttechnik & Kostolany-Ei USA</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5f3;--fl:#fff;--tx:#191919;--t2:#5f5f5f;--li:#dededb;--gr:#ebebe8;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--gut:#0aac23;--mit:#fbb315;--sch:#dc3c3d;--akz:#1757ac;--akzw:#e4effc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111;--fl:#191919;--tx:#efefef;--t2:#a8a8a8;--li:#383838;--gr:#2a2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--akz:#84b9f3;--akzw:#17304d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--fl:#191919;--tx:#efefef;--t2:#a8a8a8;--li:#383838;--gr:#2a2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--akz:#84b9f3;--akzw:#17304d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1160px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.45rem;line-height:1.25;margin:0}h2{font-size:1.15rem;margin:40px 0 12px}h3{font-size:1rem;margin:0}p{margin:0 0 8px}
+.klein{font-size:.84rem;color:var(--t2)}.karte{background:var(--fl);border:1px solid var(--li);border-radius:10px;padding:16px}
+.fazit{font-size:1.12rem;margin:16px 0 0;max-width:62ch}.fazit p:first-child{font-weight:650}
+.meldung{border-left:4px solid var(--mit);background:var(--fl);padding:10px 14px;margin-top:14px;font-size:.9rem;border-radius:0 8px 8px 0}.meldung ul{margin:4px 0 0;padding-left:18px}
+.zwei{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.zwei{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.ampeln{display:grid;gap:10px;align-content:start}
+.amp{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-decoration:none;color:inherit;padding:12px 14px}.amp:hover{border-color:var(--t2)}.amp .satz{grid-column:1/-1;font-size:.9rem}
+.zu{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;font-size:.92rem}.zu svg{flex:none}
+.ei{width:100%;max-width:470px;display:block;margin:0 auto}.ei .ph{cursor:pointer;outline:none}.ei .ph path.seg{fill:none;stroke:var(--gr);stroke-width:44}.ei .ph:hover path.seg{stroke:var(--li)}.ei .ph.best path.seg{stroke:var(--akz)}.ei .ph.tag path.seg{stroke:var(--akzw)}.ei .ph.wahl .rand,.ei .ph:focus-visible .rand{stroke:var(--tx);stroke-width:2}
+.ei text{fill:var(--tx);font-size:15px;text-anchor:middle}.ei .ph .n{font-weight:700;font-size:17px;pointer-events:none}.ei .ph .p{font-size:12px;pointer-events:none}.ei .best text{fill:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ei .best text{fill:#111}}:root[data-theme=dark] .ei .best text{fill:#111}
+.ei .leise{fill:var(--t2);font-size:13px}.ei .gross{font-size:34px;font-weight:700}
+.bed{list-style:none;margin:8px 0 0;padding:0}.bed li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--gr);font-size:.92rem}.bed .teil{padding-left:22px;color:var(--t2);font-size:.86rem;border:0;padding-top:0}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin:8px 0;color:var(--t2)}.legende i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.legende .q{height:12px;border-radius:3px}
+.tab{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:.88rem}th{text-align:left;font-weight:600;color:var(--t2);font-size:.8rem}td,th{padding:8px 10px 8px 0;border-top:1px solid var(--gr);vertical-align:top}td.z,th.z{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wert{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ind td.wert{white-space:normal;min-width:130px}
+@media(max-width:700px){.ind thead{display:none}.ind tr{display:block;border-top:1px solid var(--li);padding:10px 0}.ind td{display:block;border:0;padding:1px 0}.ind td[data-l]:not(:empty)::before{content:attr(data-l) ": ";color:var(--t2)}.ind td.wert{white-space:normal}}
+.diag{position:relative}.diag svg{width:100%;display:block;touch-action:pan-y}.diag text{fill:var(--t2);font-size:11px}.diag .titel{font-size:12px;fill:var(--tx);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--fl);border:1px solid var(--li);border-radius:8px;padding:6px 9px;font-size:.8rem;box-shadow:0 2px 10px #0002;white-space:nowrap;display:none;z-index:2}
+.ausl{display:grid;gap:12px}@media(min-width:760px){.ausl{grid-template-columns:1fr 1fr}}.ausl ul{list-style:none;margin:6px 0 0;padding:0}.ausl li{padding:8px 0;border-top:1px solid var(--gr);font-size:.92rem}
+section.ber{margin-top:16px}.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:6px 0}details ul{padding-left:20px;margin:6px 0}details li{margin:4px 0}a{color:var(--akz)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D = /*DATEN*/null;
+(() => {
+'use strict';
+const PH = ['A1','A2','A3','B1','B2','B3'], app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf = (x, d = 1) => x == null ? '—' : x.toLocaleString('de-DE', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+const vz = (x, d = 2) => x == null ? '—' : (x > 0 ? '+' : '') + nf(x, d);
+const tag = (d) => d ? d.slice(0, 10).split('-').reverse().join('.') : '—';
+const FORM = {gut:['var(--gut)','<path d="M7 1 13 13H1z"/>'], mit:['var(--mit)','<circle cx="7" cy="7" r="6"/>'], sch:['var(--sch)','<path d="M7 13 1 1h12z"/>'], leer:['var(--t2)','<path d="M2 6h10v2H2z"/>']};
+const zeichen = (k) => `<svg width="12" height="12" viewBox="0 0 14 14" fill="${FORM[k][0]}" aria-hidden="true">${FORM[k][1]}</svg>`;
+const ampK = {günstig:'gut', neutral:'mit', ungünstig:'sch', 'keine Daten':'leer'};
+const ampel = (b) => `<span class="zu">${zeichen(ampK[b.ampel])}${b.ampel} ${b.mittel == null ? '' : vz(b.mittel)}</span>`;
+const punkt = (s) => s == null ? '<span class="zu">' + zeichen('leer') + 'keine</span>' : `<span class="zu">${zeichen(s > 0 ? 'gut' : s < 0 ? 'sch' : 'mit')}${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.abs(s)}</span>`;
+const best = D.bestaetigt.phase, tw = D.rang.fuehrend, pan = D.ei.panik && tw === 'B3' && best !== 'B3';
+
+/* ---- Kopf ---- */
+const alt = Math.round((Date.now() - Date.parse(D.stand)) / 864e5), meld = D.fehler.slice();
+if (alt > 10) meld.unshift(`Diese Seite ist ${alt} Tage alt. Die wöchentliche Aktualisierung ist vermutlich ausgefallen.`);
+let h = `<header><h1>Markttechnik &amp; Kostolany-Ei USA</h1><p class="klein">Schlusskurse vom ${tag(D.stand)} · S&amp;P 500 ${nf(D.sp500, 0)} · wird samstags aktualisiert</p>
+<div class="fazit">${D.fazit.map((x) => `<p>${esc(x)}</p>`).join('')}</div>${meld.length ? `<div class="meldung"><strong>Meldungen</strong><ul>${meld.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</header>`;
+
+/* ---- Ei ---- */
+const cx = 210, cy = 262, eip = (t) => { const s = Math.sin(t), c = Math.cos(t); return [cx + 142 * s * (1 - 0.13 * c), cy - 188 * c]; }; // t = 0 oben (X), im Uhrzeigersinn
+const W0 = {A1:[1.68,1.95], A2:[1.36,1.64], A3:[1.05,1.32], B1:[.05,.32], B2:[.36,.64], B3:[.68,.95]};
+W0.A1 = [1.05,1.32]; W0.A3 = [1.68,1.95];
+const seg = Object.fromEntries(PH.map((k) => [k, W0[k].map((x) => x * Math.PI)]));
+const bogen = ([a, b]) => { let s = ''; for (let i = 0; i <= 24; i++) { const [x, y] = eip(a + (b - a) * i / 24); s += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return s; };
+const ring = ([a, b]) => { const p = []; for (const [r, um] of [[23, 0], [-23, 1]]) for (let i = 0; i <= 24; i++) { const j = um ? 24 - i : i, t = a + (b - a) * j / 24, [x, y] = eip(t), [x2, y2] = eip(t + .001), l = Math.hypot(x2 - x, y2 - y); p.push([(x + (y2 - y) / l * r).toFixed(1), (y - (x2 - x) / l * r).toFixed(1)].join(' ')); } return 'M' + p.join('L') + 'Z'; };
+const eiSvg = () => `<svg class="ei" viewBox="0 0 420 520" role="group" aria-label="Ei des Kostolany mit sechs Phasen">
+<text x="210" y="24" font-weight="700">X · Hoch</text><text x="210" y="508" font-weight="700">Y · Tief</text>
+<text class="leise" x="34" y="262" transform="rotate(-90 34 262)">aufwärts →</text><text class="leise" x="386" y="262" transform="rotate(90 386 262)">abwärts →</text>
+${PH.map((k) => { const f = D.ei.phasen[k], [x, y] = eip((seg[k][0] + seg[k][1]) / 2), i = D.phasenInfo[k];
+  return `<g class="ph ${k === best ? 'best' : k === tw ? 'tag' : ''}" data-k="${k}" tabindex="0" role="button" aria-label="Phase ${k}, ${i[0]}, ${i[1]}, Übereinstimmung ${f.prozent == null ? 'nicht beurteilbar' : nf(f.prozent, 0) + ' Prozent'}"><path class="seg" d="${bogen(seg[k])}"/><path class="rand" fill="none" d="${ring(seg[k])}" ${k === tw && k !== best ? 'stroke="var(--akz)" stroke-dasharray="5 4"' : ''}/><text class="n" x="${x}" y="${y}">${k}</text><text class="p" x="${x}" y="${y + 15}">${f.prozent == null ? '–' : nf(f.prozent, 0) + ' %'}</text></g>`; }).join('')}
+<text class="leise" x="210" y="206">${pan ? 'vorläufig (Panik-Signal)' : D.bestaetigt.uebernommen ? 'bisherige Phase' : 'bestätigte Phase'}</text><text class="gross" x="210" y="244">${pan ? 'B3' : best ?? '—'}</text><text x="210" y="268">${best ? D.phasenInfo[pan ? 'B3' : best][1] : ''}</text>
+<text class="leise" x="210" y="296">${D.bestaetigt.uebernommen ? 'übernommen aus dem' : 'seit ' + tag(D.bestaetigt.seit)}</text><text class="leise" x="210" y="313">${D.bestaetigt.uebernommen ? 'Marktbeobachter, ' + tag(D.bestaetigt.start?.datum) : D.bestaetigt.sprung ? 'Sprung – prüfen' : ''}</text></svg>`;
+const detail = (k) => { const f = D.ei.phasen[k], i = D.phasenInfo[k], sy = (o) => o == null ? '?' : o ? '✓' : '✗', wo = (o) => o == null ? 'nicht prüfbar' : o ? 'erfüllt' : 'nicht erfüllt';
+  return `<h3>${k} – ${i[0]}: ${i[1]}</h3><p class="klein">${f.prozent == null ? `Nicht beurteilbar: nur ${f.pruefbar} von ${f.max} Punkten prüfbar.` : `Übereinstimmung ${nf(f.prozent, 0)} % · ${f.punkte} von ${f.pruefbar} prüfbaren Punkten (höchstens ${f.max})`}</p><ul class="bed">${f.bedingungen.map((b) => { const o = b.punkte == null ? null : b.punkte > 0;
+    return `<li><span title="${wo(o)}" aria-label="${wo(o)}">${sy(o)}</span><span>${esc(b.text)}</span><span class="wert">${b.punkte == null ? 'nicht prüfbar' : b.punkte + ' / ' + b.max}</span></li>` + (b.teile || []).map((t) => `<li class="teil"><span aria-label="${wo(t.ok)}">${sy(t.ok)}</span><span>${esc(t.text)}</span><span>${t.max}</span></li>`).join(''); }).join('')}</ul>`; };
+const a = D.abgleich, ab = a.abweichung;
+const tageszeile = tw ? `Tageswert: <strong>${tw}</strong> mit ${nf(D.ei.phasen[tw].prozent, 0)} % (${D.ei.phasen[tw].pruefbar} von ${D.ei.phasen[tw].max} Punkten prüfbar), danach <strong>${D.rang.zweite}</strong> mit ${nf(D.ei.phasen[D.rang.zweite].prozent, 0)} %.${D.rang.unklar ? ' <strong>Übergang / unklar</strong>, weil der Vorsprung unter 15 Prozentpunkten liegt.' : ''}` : 'Tageswert: keine Phase bestimmbar.';
+h += `<h2>Kostolany-Ei und Ampeln</h2><div class="zwei"><div class="karte">${eiSvg()}<p>${tageszeile}</p>${tw && tw !== best ? `<p>Bisher ${best}, möglicher Wechsel zu ${tw}.</p>` : ''}<div class="legende"><span><i class="q" style="background:var(--akz)"></i>${D.bestaetigt.uebernommen ? 'übernommen' : 'bestätigt'}</span>${tw && tw !== best ? '<span><i class="q" style="background:var(--akzw);border:1px dashed var(--akz)"></i>Tageswert</span>' : ''}<span>Prozent = Übereinstimmung mit den Regeln, keine Wahrscheinlichkeit</span></div><div id="detail"></div></div>
+<div class="ampeln">${D.bereiche.map((b) => `<a class="karte amp" href="#${b.id}"><h3>${b.name}</h3>${ampel(b)}<span class="satz">${esc(b.satz)}</span><span class="klein">${b.verfuegbar} von ${b.gesamt} Indikatoren${b.unsicher ? ' · Aussage unsicher' : ''}</span></a>`).join('')}
+<div class="karte"><h3>Abgleich mit dem Marktbeobachter</h3><div class="tab"><table><tr><th></th><th>Phase</th><th>Stand</th></tr><tr><td>Dieses Dashboard, bestätigt</td><td class="wert">${best ?? '—'}</td><td>${D.bestaetigt.uebernommen ? 'übernommen' : tag(D.bestaetigt.seit)}</td></tr><tr><td>Dieses Dashboard, Tageswert</td><td class="wert">${tw ?? '—'}</td><td>${tag(D.stand)}</td></tr><tr><td>Marktbeobachter, gleiche Daten</td><td class="wert">${a.mbPhase ?? '—'}</td><td>${tag(a.mbDatum)}</td></tr>${a.protokoll ? `<tr><td>Marktbeobachter, Protokoll</td><td class="wert">${a.protokoll.ei}</td><td>${tag(a.protokoll.datum)}</td></tr>` : ''}</table></div>
+<p style="margin-top:10px">${a.ursache ? esc(a.ursache) : 'Beide Dashboards zeigen dieselbe Phase.'}</p><p class="klein">Geld ${vz(D.faktoren.G)}, Psychologie ${vz(D.faktoren.P)}, Hände ${vz(D.faktoren.H)} (für das Ei ohne RSP/SPY ${vz(D.faktoren.Hei)}). ${a.protokoll ? `Abstand zum letzten Protokoll: ${vz(ab.G)} / ${vz(ab.P)} / ${vz(ab.H)}${a.gleicherStand ? '' : ' bei anderem Datenstand'}.` : ''} Hinweis: Psychologie misst hier die Kaufbereitschaft und hat deshalb das umgekehrte Vorzeichen der Stimmung.</p></div></div></div>`;
+
+/* ---- Auslöser ---- */
+const au = (l) => l.length ? `<ul>${l.map((x) => `<li><strong>${esc(x.name)}</strong> (${x.bereich})<br>aktuell ${x.aktuell}, Schwelle ${x.schwelle}, ${x.abstand}<br><span class="klein">Wertung ${vz(x.von, 0).replace(/^0$/, '0')} → ${vz(x.nach, 0)}</span></li>`).join('')}</ul>` : '<p>Keine Schwelle in Reichweite.</p>';
+h += `<h2>Was würde die Einschätzung ändern?</h2><div class="ausl"><div class="karte"><h3>${zeichen('gut')} Nach oben</h3>${au(D.ausloeser.hoch)}</div><div class="karte"><h3>${zeichen('sch')} Nach unten</h3>${au(D.ausloeser.runter)}</div></div>${D.widersprueche.length > 1 ? `<p style="margin-top:14px"><strong>Weitere Widersprüche:</strong> ${D.widersprueche.slice(1, 4).map(esc).join(' ')}</p>` : ''}`;
+
+/* ---- Bereiche ---- */
+const CH = {breite:['AD-Linie gegen Index: Laufen beide gleich?', 'Summe aus Gewinnern minus Verlierern der S&P-500-Aktien je Tag; Startpunkt willkürlich.'], index:['Fünf Indizes im Vergleich, vor sechs Monaten = 100', ''], stimmung:['VIX in den letzten zwölf Monaten', 'Linien: ab 22 günstig, ab 30 stark günstig, bis 16 ungünstig (konträr gelesen). Quelle FRED, einen Tag verzögert.'], intermarket:['Kredit, Rohstoffe und Dollar, vor sechs Monaten = 100', 'Steigt HYG/IEF, bevorzugen Anleger riskantere Anleihen.'], trend:['S&P 500 mit 50- und 200-Tage-Linie', '']};
+h += '<h2>Die fünf Bereiche im Einzelnen</h2>' + D.bereiche.map((b) => `<section class="ber karte" id="${b.id}"><div class="kopf"><h3>${b.name}</h3>${ampel(b)}</div><p>${esc(b.satz)}${b.unsicher ? ' Aussage unsicher.' : ''}</p>${b.id === 'stimmung' ? '<p class="klein">Konträr gewertet: Angst zählt als günstig, Sorglosigkeit als ungünstig.</p>' : ''}<p style="margin-top:12px"><strong>${CH[b.id][0]}</strong></p><div class="diag" data-c="${b.id}"></div>${CH[b.id][1] ? `<p class="klein">${CH[b.id][1]}</p>` : ''}
+<div class="tab"><table class="ind"><thead><tr><th>Indikator</th><th>Wert</th><th>Wertung</th><th>Regel</th><th>Herkunft</th><th>Quelle</th><th>Stand</th></tr></thead><tbody>${b.indikatoren.map((i) => `<tr><td><strong>${esc(i.name)}</strong>${i.ersatz ? ' <span class="klein">(Ersatz)</span>' : ''}</td><td class="wert">${i.status === 'keine Daten' ? 'keine Daten' : esc(i.text)}${i.hinweis ? ' · ' + i.hinweis : ''}</td><td>${punkt(i.score)}</td><td data-l="Regel">${esc(i.regel).replace(/:? ([+−]\d|0)(?=;|$)/g, " → $1")}</td><td data-l="Herkunft">${esc(i.herkunft)}</td><td data-l="Quelle">${esc(i.quelle)}</td><td data-l="Stand">${tag(i.stand)}${i.status === 'aktuell' || i.status === 'keine Daten' ? '' : ' · <strong>' + i.status + '</strong>'}</td></tr>`).join('')}</tbody></table></div>
+${b.id === 'index' ? `<div class="tab"><table><tr><th>Index</th><th class="z">3 Monate</th><th class="z">zur 200-Tage-Linie</th><th class="z">unter dem Hoch</th></tr>${D.indizes.map((i) => `<tr><td>${esc(i.name)}</td><td class="z">${i.r3 == null ? '—' : vz(i.r3, 1) + ' %'}</td><td class="z">${i.sma200 ? vz((i.kurs / i.sma200 - 1) * 100, 1) + ' %' : '—'}</td><td class="z">${i.abstand == null ? '—' : nf(i.abstand) + ' %'}</td></tr>`).join('')}</table></div>` : ''}
+${b.id === 'intermarket' ? `<p class="klein" style="margin-top:10px">Nur zur Anzeige, ohne Wertung: ${D.nurAnzeige.map((x) => esc(x.name) + ': ' + esc(x.text)).join('; ')}.</p>` : ''}
+${b.id === 'trend' ? `<p class="klein" style="margin-top:10px">Extrem-Messer des Marktbeobachters (nur Anzeige): ${D.extreme.filter((x) => x.zustand !== 'normal').map((x) => esc(x.signal) + ' ' + esc(x.aktuell) + ' = ' + x.zustand).join('; ') || 'kein Signal im Extrembereich'}. MACD und RSI zählen nicht im Ei, weil Kostolany Oszillatoren ablehnte.</p>` : ''}</section>`).join('');
+
+/* ---- Verlauf und Methode ---- */
+const P = D.protokoll;
+h += `<h2>Verlauf</h2><div class="karte">${P.length ? `${P.length > 1 ? '<div class="diag" data-c="verlauf"></div>' : ''}<div class="tab"><table><tr><th>Woche bis</th>${D.bereiche.map((b) => `<th class="z">${b.name}</th>`).join('')}<th class="z">G / P / H</th><th>führend</th><th>bestätigt</th><th>MB</th><th class="z">S&amp;P 500</th></tr>${P.slice().reverse().map((z) => `<tr><td>${tag(z.datum)}</td>${D.bereiche.map((b) => `<td class="z">${vz(z.bereiche[b.id])}</td>`).join('')}<td class="z">${vz(z.G)} / ${vz(z.P)} / ${vz(z.H)}</td><td>${z.fuehrend ?? '—'}${z.abstand == null ? '' : ' (+' + nf(z.abstand, 0) + ')'}</td><td>${z.bestaetigt}</td><td>${z.mb_phase ?? '—'}</td><td class="z">${nf(z.sp500, 0)}</td></tr>`).join('')}</table></div>` : '<p>Noch keine Protokollzeile. Die erste entsteht mit der nächsten Samstags-Aktualisierung; rückwirkend wird nichts eingetragen.</p>'}</div>
+<details><summary>Methode</summary><ul>
+<li>Jeder Indikator bekommt −2 bis +2. Der Bereichswert ist der ungewichtete Mittelwert; ab +0,4 günstig, bis −0,4 ungünstig.</li>
+<li>Gerechnet wird mit Schlusskursen abgeschlossener Tage. 3 Monate = 63 Handelstage. Auch Hochs und Tiefs gelten auf Schlusskursbasis.</li>
+<li>Kurse gelten nach 5, Wochenwerte nach 10, Monatswerte nach 40 Kalendertagen als veraltet; ab dem Doppelten zählen sie nicht mehr.</li>
+<li>Geld, Psychologie und Hände berechnet die unveränderte Rechenlogik des Marktbeobachters.</li>
+<li>Eine neue Ei-Phase gilt nach zwei Wochen in Folge mit mindestens 15 Prozentpunkten Vorsprung oder nach vier Wochen in Folge mit kleinerem Vorsprung.</li>
+<li>Für „Was würde die Einschätzung ändern?“ wird der Abstand zur Schwelle durch eine von mir gesetzte typische Schwankung geteilt, damit verschiedene Einheiten vergleichbar sind.</li>
+<li>Technischer Rahmen: John J. Murphy, „Technische Analyse der Finanzmärkte“. „Eigene Faustregel“ heißt: Die Schwelle ist gesetzt, nicht statistisch belegt.</li></ul></details>
+<details><summary>Grenzen und Abweichungen</summary><ul>
+<li>AD-Linie, neue Hochs/Tiefs und McClellan beruhen auf den S&amp;P-500-Aktien statt auf der NYSE, weil es dafür keine freie Reihe gab.</li>
+<li>Der McClellan-Oszillator ist auf die Aktienzahl normiert (Differenz je 1.000 Aktien). Die Grenze ±100 ist dafür ungetestet.</li>
+<li>Die Breite nutzt die heutige Mitgliederliste, auch für die Vergangenheit. Dadurch wirkt die Historie etwas zu positiv. Die Liste ist etwa vierteljährlich zu prüfen.</li>
+<li>Google-Finance-Kurse enthalten keine Dividenden; Anleihe-ETFs wirken dadurch etwas schwächer.</li>
+<li><strong>Trend- und VIX-Regeln an drei Tiefs geprüft:</strong> Am 06.03.2009 (nur Wochenkurse), 23.03.2020 und 12.10.2022 stand der VIX-Wert auf +2 und das Panik-Signal war aktiv. Der Trend war jeweils tief ungünstig und drehte erst, nachdem der Index etwa 35 %, 36 % und 14 % gestiegen war. Drei Tiefs belegen keine Treffsicherheit, und Fehlalarme wurden nicht gezählt.</li>
+<li><strong>Nicht getestet:</strong> Regeln für Breite, Indexvergleich, Intermarket, Put/Call, AAII, Fear &amp; Greed, Kassenquote und die Ei-Phasen als Ganzes.</li></ul></details>
+<details><summary>Fehlende Daten</summary><ul>${D.bereiche.flatMap((b) => b.indikatoren.filter((i) => i.score == null).map((i) => `<li>${b.name}: ${esc(i.name)} – ${esc(i.status)}${i.status === 'keine Daten' ? ' (' + esc(i.quelle) + ')' : ''}</li>`)).join('') || '<li>Keine.</li>'}</ul></details>
+<p class="klein" style="margin-top:24px">Das Dashboard ist eine Entscheidungshilfe, keine Anlageberatung und kein verlässliches Timing-System.</p>`;
+app.innerHTML = h;
+
+const zeig = (k) => { document.getElementById('detail').innerHTML = detail(k); document.querySelectorAll('.ph').forEach((g) => { g.classList.toggle('wahl', g.dataset.k === k); g.setAttribute('aria-pressed', g.dataset.k === k); }); };
+document.querySelectorAll('.ph').forEach((g) => { g.addEventListener('click', () => zeig(g.dataset.k)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeig(g.dataset.k); } }); });
+zeig(tw || best || 'A1');
+
+/* ---- Liniendiagramme: Felder untereinander mit gemeinsamer Zeitachse ---- */
+function linien(el, felder) {
+  const w = Math.max(300, el.clientWidth), L = 6, Rr = 52, H = felder.length > 1 ? 130 : 210, kopf = felder.length > 1 ? 22 : 10, ges = felder.length * (H + kopf) + 22;
+  const tage = [...new Set(felder.flatMap((f) => f.serien.flatMap((s) => s.w.map((x) => x[0]))))].sort(), ix = new Map(tage.map((d, i) => [d, i])), X = (d) => L + ix.get(d) / Math.max(1, tage.length - 1) * (w - L - Rr);
+  let s = '', punkte = [];
+  felder.forEach((f, n) => {
+    const o = n * (H + kopf) + kopf, al = f.serien.flatMap((q) => q.w.map((x) => x[1])).concat(f.fest || []); let lo = Math.min(...al), hi = Math.max(...al); const r = (hi - lo) * .06 || 1; lo -= r; hi += r;
+    const Y = (v) => o + H - 6 - (v - lo) / (hi - lo) * (H - 12), roh = (hi - lo) / 4, m = 10 ** Math.floor(Math.log10(roh)), st = [1, 2, 5, 10].map((k) => k * m).find((k) => k >= roh);
+    if (f.titel) s += `<text class="titel" x="${L}" y="${o - 6}">${esc(f.titel)}</text>`;
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) s += `<line x1="${L}" x2="${w - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--gr)"/><text x="${w - Rr + 6}" y="${Y(v) + 4}">${nf(v, st < 1 ? 1 : 0)}</text>`;
+    (f.linien || []).forEach(([v, t]) => { s += `<line x1="${L}" x2="${w - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--t2)" stroke-dasharray="4 4"/><text x="${L + 2}" y="${Y(v) - 4}">${t}</text>`; });
+    f.serien.forEach((q) => { s += `<path fill="none" stroke="${q.f}" stroke-width="2" stroke-linejoin="round" d="${q.w.map((x, i) => (i ? 'L' : 'M') + X(x[0]).toFixed(1) + ' ' + Y(x[1]).toFixed(1)).join('')}"/>`; punkte.push({n: q.n, f: q.f, d: f.dez ?? 1, m: new Map(q.w), Y}); });
+  });
+  const mon = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.']; let zuletzt = -99;
+  tage.forEach((d, i) => { if (i && d.slice(0, 7) !== tage[i - 1].slice(0, 7) && X(d) - zuletzt > 62 && X(d) < w - Rr - 20) { zuletzt = X(d); s += `<text x="${X(d)}" y="${ges - 4}">${mon[+d.slice(5, 7) - 1]}${d.slice(5, 7) === '01' ? ' ' + d.slice(0, 4) : ''}</text>`; } });
+  const leg = punkte.length > 1 && !(felder.length > 1 && felder.every((f) => f.serien.length === 1)) ? `<div class="legende">${punkte.map((p) => `<span><i style="background:${p.f}"></i>${esc(p.n)}</span>`).join('')}</div>` : '';
+  el.innerHTML = `${leg}<div style="position:relative"><svg viewBox="0 0 ${w} ${ges}" height="${ges}" role="img" aria-label="Liniendiagramm, Werte in der Tabelle darunter">${s}<g class="k" style="display:none"><line y1="0" y2="${ges - 20}" stroke="var(--t2)"/></g></svg><div class="tip"></div></div>`;
+  const svg = el.querySelector('svg'), k = el.querySelector('.k'), tip = el.querySelector('.tip');
+  svg.addEventListener('pointermove', (e) => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(tage.length - 1, Math.round(((e.clientX - b.left) * w / b.width - L) / (w - L - Rr) * (tage.length - 1)))), d = tage[i], x = X(d);
+    k.style.display = ''; k.innerHTML = `<line x1="${x}" x2="${x}" y1="0" y2="${ges - 20}" stroke="var(--t2)"/>` + punkte.filter((p) => p.m.has(d)).map((p) => `<circle cx="${x}" cy="${p.Y(p.m.get(d))}" r="4" fill="${p.f}" stroke="var(--fl)" stroke-width="2"/>`).join('');
+    tip.innerHTML = `<strong>${tag(d)}</strong>` + punkte.filter((p) => p.m.has(d)).map((p) => `<br>${esc(p.n)}: ${nf(p.m.get(d), p.d)}`).join(''); tip.style.display = 'block'; const tw2 = tip.offsetWidth; tip.style.left = Math.max(0, x + 12 + tw2 > w ? x - tw2 - 12 : x + 12) + 'px'; tip.style.top = '8px'; });
+  svg.addEventListener('pointerleave', () => { k.style.display = 'none'; tip.style.display = 'none'; });
+}
+const F = ['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'], C = D.charts, mult = (l) => [{serien: l.map((x, i) => ({n: x.name, w: x.werte, f: F[i]}))}];
+const zeichnen = () => document.querySelectorAll('[data-c]').forEach((el) => { const c = el.dataset.c;
+  if (c === 'breite') linien(el, [{titel:'S&P 500', dez:0, serien:[{n:'S&P 500', w:C.breite.sp, f:F[0]}]}, {titel:'AD-Linie der S&P-500-Aktien', dez:0, serien:[{n:'AD-Linie', w:C.breite.ad, f:F[1]}]}]);
+  if (c === 'index') linien(el, mult(C.index)); if (c === 'intermarket') linien(el, mult(C.intermarket));
+  if (c === 'stimmung') linien(el, [{fest:[14, 32], linien:[[16,'16'],[22,'22'],[30,'30']], dez:2, serien:[{n:'VIX', w:C.stimmung, f:F[0]}]}]);
+  if (c === 'trend') linien(el, [{dez:0, serien:[{n:'S&P 500', w:C.trend.kurs, f:F[0]}, {n:'50-Tage-Linie', w:C.trend.s50, f:F[1]}, {n:'200-Tage-Linie', w:C.trend.s200, f:F[2]}]}]);
+  if (c === 'verlauf') linien(el, [{fest:[-1, 1], linien:[[.4,'günstig'],[-.4,'ungünstig']], dez:2, serien: D.bereiche.map((b, i) => ({n:b.name, f:F[i], w:P.filter((z) => z.bereiche[b.id] != null).map((z) => [z.datum, z.bereiche[b.id]])}))}]);
+});
+zeichnen(); let br = innerWidth; addEventListener('resize', () => { if (innerWidth !== br) { br = innerWidth; zeichnen(); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "datum": "2026-12-18",
+   "berechnet": "2026-12-21T08:44",
+   "geld": -1.13,
+   "psychologie": 0,
+   "haende": 0.15,
+   "ei": "B1",
+   "ei_prozent": 45,
+   "sp500": 7301.33,
+   "uhr": "negativ seit Mai 2026"
+  }
+ ],
+ "meta": [
+  {
+   "label": "momentaufnahme.js",
+   "value": "// Momentaufnahme des Kostolany-Marktbeobachters ohne Browser: führt die Skripte der Seite mit den\n// aktuellen Daten aus und gibt die Urteile als eine JSON-Zeile aus (für protokoll.json).\n// Aufruf: node momentaufnahme.js <index.html> <datenordner> <kennzahlen.csv> <breite.csv> <kurse.csv>\n// Im Datenordner: manuell.json, aaii.json, margin.json, wendepunkte.json, historie.json, termine.json, liquiditaet.json\nconst fs = require('fs'), path = require('path'), cp = require('child_process');\nconst [html, dir, kennCsv, breiteCsv, kurseCsv, bewCsv] = process.argv.slice(2);\nfunction findeD3() {\n  const kand = [process.env.D3_PATH, '/opt/npm-tools/node_modules/d3/dist/d3.min.js', path.join(__dirname, 'd3.min.js')];\n  try { kand.push(path.join(cp.execSync('npm root -g').toString().trim(), 'd3/dist/d3.min.js')); } catch (e) { /* ohne npm */ }\n  for (const k of kand) if (k && fs.existsSync(k)) { const mod = { exports: {} }; new Function('exports', 'module', fs.readFileSync(k, 'utf8'))(mod.exports, mod); return mod.exports; }\n  throw new Error('d3.min.js nicht gefunden; Pfad über D3_PATH angeben');\n}\nglobal.window = global; global.d3 = findeD3();\nconst lies = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));\nconst hist = lies('historie.json'), liq = lies('liquiditaet.json');\nconst RAW = { manuell: lies('manuell.json'), aaii: lies('aaii.json'), margin: lies('margin.json'), wendepunkte: lies('wendepunkte.json'),\n  historie: Array.isArray(hist) ? hist : hist.rows, termindaten: lies('termine.json'), protokoll: [], liquiditaet: Array.isArray(liq) ? liq : liq.rows };\nconst ANTWORT = { kennzahlen: fs.readFileSync(kennCsv, 'utf8'), breite: fs.readFileSync(breiteCsv, 'utf8'), kurse: fs.readFileSync(kurseCsv, 'utf8') };\nconst calcs = {}, loaders = {}, memo = {}, fehler = [];\nglobal.dash = {\n  colors: ['#000', '#111', '#222'],\n  data(id) {\n    if (memo[id]) return memo[id];\n    let res;\n    if (RAW[id]) res = { status: 'ok', data: RAW[id] };\n    else if (loaders[id]) { try { const o = loaders[id].fn({ answer: { content: [{ type: 'text', text: ANTWORT[id] }] }, items: [] }); res = { status: 'ok', data: o.rows || o }; } catch (e) { fehler.push(id + ': ' + e.message); res = { status: 'error', data: [] }; } }\n    else if (calcs[id]) { const c = calcs[id]; try { res = { status: 'ok', data: c.fn(...c.inputs.map((i) => dash.data(i).data)) }; } catch (e) { fehler.push(id + ': ' + e.message); res = { status: 'error', data: [] }; } }\n    else res = { status: 'missing', data: [] };\n    memo[id] = res; return res;\n  },\n  calc(id, o) { calcs[id] = o; }, loader(id, o) { loaders[id] = o; }, draw() {}, onData() {}, params() { return {}; }, setLink() {}\n};\nconst text = fs.readFileSync(html, 'utf8');\nfor (const m of text.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)) (0, eval)(m[1]);\nconst bew = dash.data('bewertung').data, ei = (dash.data('eiaktuell').data || [])[0] || {}, L = (dash.data('live').data || [])[0] || {}, uhr = (dash.data('uhr').data || [])[0] || {};\nconst g = (f) => (bew.find((r) => r.faktor === f) || {}).mittel;\nconst M = window.K.aktuell(RAW.manuell);\nconsole.log(JSON.stringify({ datum: M.datum, berechnet: new Date().toISOString().slice(0, 16), geld: g('Geld'), psychologie: g('Psychologie'), haende: g('Hände'),\n  ei: ei.phase, ei_prozent: ei.prozent, sp500: L.sp500, uhr: uhr.regime ? uhr.regime + ' seit ' + uhr.seit_txt : null, fehler: fehler.length ? fehler : undefined }));\n",
+   "type": "code",
+   "lang": "javascript"
+  },
+  {
+   "label": "Aufruf",
+   "value": "node momentaufnahme.js index.html <ordner mit manuell.json, aaii.json, margin.json, wendepunkte.json, historie.json, termine.json, liquiditaet.json> kennzahlen.csv breite.csv kurse.csv"
+  },
+  {
+   "label": "Regel",
+   "value": "Eine Zeile je Woche, nie nachträglich ändern; so bleibt das Protokoll frei von Rückschaufehlern."
+  }
+ ]
+}

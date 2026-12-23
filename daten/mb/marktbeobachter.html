@@ -1,0 +1,1571 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ko { font-family: var(--font-anthropic-sans); color: var(--color-fg); container-type: inline-size; }
+.ko h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.ko h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-sm); }
+.ko h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.ko-sub, .ko-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; line-height: 1.45; }
+.ko-take { font-size: var(--cds-font-size-body); margin: var(--cds-gap-md) 0 0; max-width: 62em; line-height: 1.5; }
+.ko-intro { max-width: 62em; line-height: 1.5; margin: 0 0 var(--cds-gap-md); }
+.ko-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: var(--cds-gap-lg); }
+.ko-grid2 { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: var(--cds-gap-md); }
+.ko-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.ko-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.ko-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.ko-verdict { font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xs) 0; }
+.ko-card.ko-neg .ko-verdict { color: var(--color-bad); }
+.ko-card.ko-pos .ko-verdict { color: var(--color-ok); }
+.ko-card.ko-neu .ko-verdict { color: var(--color-warn); }
+.ko-skala { position: relative; height: 22px; margin-top: var(--cds-gap-sm); }
+.ko-chart { position: relative; min-height: 240px; }
+.ko-chart svg { display: block; width: 100%; }
+.ko-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+.ko-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.ko-scroll { overflow-x: auto; }
+.ko-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); min-width: 640px; }
+.ko-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs) var(--cds-pad-sm); }
+.ko-table td { vertical-align: top; border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-sm); line-height: 1.4; }
+.ko-table td.ko-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ko-table td.ko-regel { color: var(--color-fg-muted); }
+.ko-chip { display: inline-block; min-width: 2.2em; text-align: center; border-radius: 999px; padding: 1px 6px; font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; border: 1px solid currentColor; white-space: nowrap; }
+.ko-chip.ko-neg { color: var(--color-bad); }
+.ko-chip.ko-pos { color: var(--color-ok); }
+.ko-chip.ko-neu { color: var(--color-fg-muted); }
+.ko-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0; }
+.ko-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.ko-signal { font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xs) 0; line-height: 1.4; }
+.ko details { margin-top: var(--cds-gap-xl); }
+.ko details.ko-mehr { margin-top: var(--cds-gap-md); }
+.ko details.ko-mehr > summary { cursor: pointer; font-weight: 600; padding: var(--cds-gap-sm) 0; }
+.ko details p, .ko details li { line-height: 1.5; max-width: 62em; }
+@container (max-width: 560px) {
+  .ko-table { min-width: 0; }
+  .ko-table thead { display: none; }
+  .ko-table tr { display: block; border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-sm) 0; }
+  .ko-table td { display: block; border: 0; padding: 2px 0; }
+  .ko-table td::before { content: attr(data-label); display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ko-table td:first-child { font-weight: var(--cds-font-weight-medium); }
+  .ko-table td:first-child::before { content: none; }
+}
+</style>
+
+<div class="ko">
+<header id="kopf">
+  <h1>Kostolany-Marktbeobachter USA</h1>
+  <p class="ko-sub">Nach André Kostolany, „Die Kunst über Geld nachzudenken“ · Geld + Psychologie = Tendenz · Live-Daten aus dem Google Sheet „Kostolany-Daten“, abgerufen <span data-draw="val" data-source="live" data-field="abruf" data-row="0">—</span> (US-Zeit)</p>
+  <p class="ko-take" data-draw="takeaway" data-source="bewertung eiaktuell diskrepanz">—</p>
+  <p class="ko-sub">Datenstand: <span data-draw="val" data-source="frische" data-field="text" data-row="0">—</span> Live dazu das Sheet „Kostolany-Breite“ (Marktbreite), abgerufen <span data-draw="val" data-source="breitelive" data-field="abruf" data-row="0">—</span>.</p>
+</header>
+
+<div class="ko-card" id="kernfrage-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+  <h3>Kernfrage: Ist genug Geld da, und sind Aktien attraktiv?</h3>
+  <div class="ko-grid" style="margin-top: var(--cds-gap-sm)">
+    <div>
+      <p class="ko-label">Geld für steigende Kurse</p>
+      <div class="ko-big" data-draw="val" data-source="kernfrage" data-field="liquiditaet" data-row="0">—</div>
+      <p class="ko-note" data-draw="val" data-source="kernfrage" data-field="liquiditaet_txt" data-row="0">—</p>
+    </div>
+    <div>
+      <p class="ko-label">Aktien gegenüber Anleihen</p>
+      <div class="ko-big" data-draw="val" data-source="kernfrage" data-field="attraktiv" data-row="0">—</div>
+      <p class="ko-note" data-draw="val" data-source="kernfrage" data-field="attraktiv_txt" data-row="0">—</p>
+    </div>
+  </div>
+  <div style="margin-top: var(--cds-gap-sm)">
+    <p class="ko-label">Günstiger Einstieg durch Panik?</p>
+    <div class="ko-big" data-draw="val" data-source="kernfrage" data-field="panik" data-row="0">—</div>
+    <p class="ko-note" data-draw="val" data-source="kernfrage" data-field="panik_txt" data-row="0">—</p>
+  </div>
+  <p class="ko-signal">In vergleichbarer Lage seit 1996: <span data-draw="val" data-source="kernfrage" data-field="vergleich" data-row="0">—</span></p>
+  <p class="ko-note">Befund der Rückwärtstests (aufklappbar weiter unten): Keines der Geld- und Liquiditätsmaße und auch der Renditeabstand haben die Kurse der folgenden 12 Monate für sich allein verlässlich vorhergesagt. Zwei Muster waren deutlich: Panik (VIX ≥ 30 und ≥ 15 % unter dem Hoch) ging fast immer Gewinnen voraus, und positives Geld bei fallendem Kurstrend oft weiteren Verlusten.</p>
+</div>
+
+<div class="ko-grid" id="kennzahlen-karten">
+  <div class="ko-card" id="karte-geld" data-embeddable>
+    <p class="ko-label">Faktor Geld (−2 bis +2)</p>
+    <div class="ko-big dash-skeleton" data-draw="val" data-source="bewertung" data-field="mittel_txt" data-where="faktor=Geld">—</div>
+    <p class="ko-verdict" data-draw="val" data-source="bewertung" data-field="urteil" data-where="faktor=Geld">—</p>
+    <div class="ko-skala" data-draw="skala" data-source="bewertung" data-faktor="Geld"></div>
+    <p class="ko-note">Zinsen, Kredit, Geldmenge – laut Kostolany der entscheidende Faktor. Komponenten: <span data-draw="val" data-source="bewertung" data-field="komponenten" data-where="faktor=Geld">—</span></p>
+  </div>
+  <div class="ko-card" id="karte-psychologie" data-embeddable>
+    <p class="ko-label">Faktor Psychologie (−2 bis +2)</p>
+    <div class="ko-big dash-skeleton" data-draw="val" data-source="bewertung" data-field="mittel_txt" data-where="faktor=Psychologie">—</div>
+    <p class="ko-verdict" data-draw="val" data-source="bewertung" data-field="urteil" data-where="faktor=Psychologie">—</p>
+    <div class="ko-skala" data-draw="skala" data-source="bewertung" data-faktor="Psychologie"></div>
+    <p class="ko-note">Will das Publikum kaufen? Komponenten: <span data-draw="val" data-source="bewertung" data-field="komponenten" data-where="faktor=Psychologie">—</span></p>
+  </div>
+  <div class="ko-card" id="karte-haende" data-embeddable>
+    <p class="ko-label">Hartgesottene vs. Zittrige (−2 bis +2)</p>
+    <div class="ko-big dash-skeleton" data-draw="val" data-source="bewertung" data-field="mittel_txt" data-where="faktor=H%C3%A4nde">—</div>
+    <p class="ko-verdict" data-draw="val" data-source="bewertung" data-field="urteil" data-where="faktor=H%C3%A4nde">—</p>
+    <div class="ko-skala" data-draw="skala" data-source="bewertung" data-faktor="Hände"></div>
+    <p class="ko-note">Minus = überkauft (zittrige Hände), Plus = überverkauft (feste Hände).</p>
+  </div>
+  <div class="ko-card" id="karte-ei" data-embeddable>
+    <p class="ko-label">Wahrscheinlichste Phase im Ei</p>
+    <div class="ko-big dash-skeleton" data-draw="val" data-source="eiaktuell" data-field="phase" data-row="0">—</div>
+    <p class="ko-verdict"><span data-draw="val" data-source="eiaktuell" data-field="name" data-row="0">—</span> · <span data-draw="val" data-source="eiaktuell" data-field="prozent" data-row="0">—</span> % der Punkte</p>
+    <p class="ko-note">Kostolany-Handlung: <span data-draw="val" data-source="eiaktuell" data-field="handlung" data-row="0">—</span></p>
+  </div>
+</div>
+
+<div class="ko-grid" id="signale">
+  <div class="ko-card" id="karte-uhr" data-embeddable>
+    <p class="ko-label">Kostolany-Uhr: Zins-Geld seit</p>
+    <div class="ko-big" data-draw="val" data-source="uhr" data-field="seit_txt" data-row="0">—</div>
+    <p class="ko-signal"><span data-draw="val" data-source="uhr" data-field="regime" data-row="0">—</span> seit <span data-draw="val" data-source="uhr" data-field="monate" data-row="0">—</span> Monaten</p>
+    <p class="ko-note">Die Psychologie sollte laut Kostolany nach 9–12 Monaten folgen: zwischen <span data-draw="val" data-source="uhr" data-field="fenster_von" data-row="0">—</span> und <span data-draw="val" data-source="uhr" data-field="fenster_bis" data-row="0">—</span>.</p>
+    <p class="ko-note" data-draw="val" data-source="uhr" data-field="hinweis" data-row="0">—</p>
+  </div>
+  <div class="ko-card" id="karte-diskrepanz" data-embeddable>
+    <p class="ko-label">Diskrepanz Kurs gegen Geld</p>
+    <div class="ko-big" data-draw="val" data-source="diskrepanz" data-field="lage" data-row="0">—</div>
+    <p class="ko-note" data-draw="val" data-source="diskrepanz" data-field="text" data-row="0">—</p>
+    <p class="ko-note">S&amp;P 500 <span data-draw="val" data-source="diskrepanz" data-field="ueber200" data-row="0">—</span> der 200-Tage-Linie, <span data-draw="val" data-source="diskrepanz" data-field="ret3m_txt" data-row="0">—</span> in 3 Monaten.</p>
+  </div>
+  <div class="ko-card" id="karte-extreme" data-embeddable>
+    <p class="ko-label">Extrem-Messer</p>
+    <div class="ko-big"><span data-draw="val" data-source="extremsumme" data-field="panik" data-row="0">—</span> Panik · <span data-draw="val" data-source="extremsumme" data-field="euphorie" data-row="0">—</span> Euphorie</div>
+    <p class="ko-note">von <span data-draw="val" data-source="extremsumme" data-field="gesamt" data-row="0">—</span> Signalen. Drei Panik-Signale deuten auf B3 (Kaufzone), Euphorie-Signale auf A3.</p>
+  </div>
+</div>
+
+<div class="ko-grid2">
+  <div class="ko-card" id="matrix-karte" data-embeddable>
+    <h3>Geld + Psychologie = Tendenz</h3>
+    <div class="ko-chart" data-draw="matrix" data-source="bewertung"></div>
+    <p class="ko-note">Beide positiv: große Hausse. Beide negativ: große Baisse. Gemischt: lustlose Börse, das stärkere Geld gibt die Richtung vor.</p>
+  </div>
+  <div class="ko-card" id="ei-karte" data-embeddable>
+    <h3>Das Ei des Kostolany</h3>
+    <div class="ko-chart" data-draw="ei" data-source="ei"></div>
+    <p class="ko-note">Aufwärts links (A1 → A3) bis zum Hoch X, abwärts rechts (B1 → B3) bis zum Tief Y. Kräftigere Farbe = mehr Punkte. Kaufen in A1 und B3, halten in A2, verkaufen in A3 und B1, Bargeld halten in B2.</p>
+  </div>
+</div>
+
+<div class="ko-card" id="termine-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+  <h3>Nächste Datentermine</h3>
+  <div class="ko-scroll">
+    <table class="ko-table" id="tabelle-termine" data-source="termine" data-row-key="id">
+      <thead><tr><th data-field="datum_txt">Datum</th><th data-field="ereignis">Veröffentlichung</th><th data-field="betrifft">Betrifft</th><th data-field="in_tagen">In Tagen</th></tr></thead>
+      <tbody data-draw="tabelle" data-ds="termine"></tbody>
+    </table>
+  </div>
+  <p class="ko-note">Wöchentlich kommen außerdem donnerstags die AAII-Umfrage und die Fed-Bilanz (H.4.1). Die Samstagsaufgabe übernimmt neue Werte und pflegt diese Liste.</p>
+</div>
+
+
+
+<section id="geld">
+  <h2>Faktor Geld</h2>
+  <p class="ko-intro">Kostolany: Wenn die Zinsen fallen, muss man einsteigen – und Geld, das die Wirtschaft nicht braucht, fließt an die Börse. Der Faktor misst deshalb beides: die Kosten des Geldes (Notenbank, Anleihen, Kurve, Kredit) und seine Menge (Überschussliquidität, Netto-Liquidität der Fed, Geldmarktfonds). Jede Komponente bekommt nach einer festen Regel −2 bis +2; die Notenbank zählt doppelt.</p>
+  <details class="ko-mehr">
+    <summary>Alle Komponenten mit Werten, Regeln, Quellen und Stand</summary>
+  <div class="ko-scroll">
+    <table class="ko-table" id="tabelle-geld" data-source="geldkomp" data-row-key="id">
+      <thead><tr><th data-field="komponente">Komponente</th><th data-field="wert">Wert</th><th data-field="score_txt">Wertung</th><th data-field="gewicht_txt">Gewicht</th><th data-field="regel">Regel</th><th data-field="quelle">Quelle</th><th data-field="stand_txt">Stand</th></tr></thead>
+      <tbody data-draw="tabelle" data-ds="geldkomp"></tbody>
+    </table>
+  </div>
+  </details>
+</section>
+
+<section id="psychologie">
+  <h2>Faktor Psychologie</h2>
+  <details class="ko-mehr">
+    <summary>Alle Komponenten mit Werten, Regeln, Quellen und Stand</summary>
+  <div class="ko-scroll">
+    <table class="ko-table" id="tabelle-psychologie" data-source="psychkomp" data-row-key="id">
+      <thead><tr><th data-field="komponente">Komponente</th><th data-field="wert">Wert</th><th data-field="score_txt">Wertung</th><th data-field="gewicht_txt">Gewicht</th><th data-field="regel">Regel</th><th data-field="quelle">Quelle</th><th data-field="stand_txt">Stand</th></tr></thead>
+      <tbody data-draw="tabelle" data-ds="psychkomp"></tbody>
+    </table>
+  </div>
+  </details>
+  <div class="ko-card" id="aaii-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Privatanleger (AAII): Anteil Bullen und Bären</h3>
+    <div class="ko-legend"><span><span class="ko-sw" data-draw="sw" data-i="0"></span>Bullen</span><span><span class="ko-sw" data-draw="sw" data-i="1"></span>Bären</span></div>
+    <div class="ko-chart" data-draw="aaii" data-source="aaii"></div>
+    <p class="ko-note">Wöchentliche Umfrage, einige Wochen fehlen. Langjähriger Schnitt laut AAII: 37,5 % Bullen, 31,5 % Bären.</p>
+  </div>
+</section>
+
+<section id="haende">
+  <h2>Hartgesottene oder Zittrige?</h2>
+  <p class="ko-intro">Überkauft heißt bei Kostolany: Die Aktien liegen bei Zittrigen, die auf Kredit und ohne Plan gekauft haben. Überverkauft: Sie liegen bei Hartgesottenen. Oszillatoren wie den RSI hielt er für Unsinn.</p>
+  <details class="ko-mehr">
+    <summary>Alle Komponenten mit Werten, Regeln, Quellen und Stand</summary>
+  <div class="ko-scroll">
+    <table class="ko-table" id="tabelle-haende" data-source="haendekomp" data-row-key="id">
+      <thead><tr><th data-field="komponente">Komponente</th><th data-field="wert">Wert</th><th data-field="score_txt">Wertung</th><th data-field="gewicht_txt">Gewicht</th><th data-field="regel">Regel</th><th data-field="quelle">Quelle</th><th data-field="stand_txt">Stand</th></tr></thead>
+      <tbody data-draw="tabelle" data-ds="haendekomp"></tbody>
+    </table>
+  </div>
+  </details>
+  <div class="ko-grid2">
+    <div class="ko-card" id="margin-karte" data-embeddable>
+      <h3>Wertpapierkredite (FINRA Margin Debt), Mrd. $</h3>
+      <div class="ko-chart" data-draw="margin" data-source="margin"></div>
+      <p class="ko-note">Kostolany: Aktien auf Kredit zu kaufen ist verboten. Rot markiert ist der Rekordmonat.</p>
+    </div>
+    <div class="ko-card" id="extreme-karte" data-embeddable>
+      <h3>Extrem-Messer im Detail</h3>
+      <div class="ko-scroll">
+        <table class="ko-table" id="tabelle-extreme" data-source="extreme" data-row-key="id" style="min-width: 0">
+          <thead><tr><th data-field="signal">Signal</th><th data-field="aktuell">Aktuell</th><th data-field="panik_schwelle">Panik ab</th><th data-field="euphorie_schwelle">Euphorie ab</th><th data-field="zustand">Zustand</th></tr></thead>
+          <tbody data-draw="tabelle" data-ds="extreme"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ei-phasen">
+  <h2>Die sechs Phasen nach Punkten</h2>
+  <p class="ko-intro">Jede Phase sammelt Punkte nach festen Bedingungen (Trend des S&amp;P 500, Abstand zum Hoch, die drei Faktoren, Extrem-Messer). Die Prozente sind der Anteil an allen Punkten, keine Wahrscheinlichkeit im statistischen Sinn.</p>
+  <details class="ko-mehr">
+    <summary>Punkte und erfüllte Bedingungen je Phase</summary>
+  <div class="ko-scroll">
+    <table class="ko-table" id="tabelle-ei" data-source="ei" data-row-key="phase">
+      <thead><tr><th data-field="phase">Phase</th><th data-field="name">Name</th><th data-field="handlung">Handlung</th><th data-field="punkte">Punkte</th><th data-field="prozent">Anteil %</th><th data-field="begruendung">Erfüllte Bedingungen</th></tr></thead>
+      <tbody data-draw="tabelle" data-ds="ei"></tbody>
+    </table>
+  </div>
+  </details>
+</section>
+
+<section id="verlauf">
+  <h2>Verlauf und Rückwärtstest</h2>
+  <p class="ko-intro">Der Zins-Teil des Faktors Geld (Notenbank, Anleihen, Zinskurve) lässt sich bis 1996 zurückrechnen, ab Mitte 2007 auch einschließlich Kredit (HYG gegen IEF). Die senkrechten Linien markieren große Hochs (H) und Tiefs (T) des S&amp;P 500. Geldmenge und Fed-Bilanz fehlen in der Rückrechnung, weil es dafür keine frei abrufbare lange Reihe gibt.</p>
+  <div class="ko-card" id="zinsgeld-karte" data-embeddable>
+    <h3>Zins-Geld je Monat seit 1996</h3>
+    <div class="ko-legend"><span><span class="ko-sw" data-draw="sw" data-i="0"></span>nur Zinsen</span><span><span class="ko-sw" data-draw="sw" data-i="1"></span>mit Kredit (ab 2007)</span></div>
+    <div class="ko-chart" data-draw="zinsgeld" data-source="zinsgeld wendepunkte"></div>
+    <p class="ko-note">Über +0,4 positiv, unter −0,4 negativ. Ab 2003 mit Realzins, davor nur Notenbank und Zinskurve.</p>
+  </div>
+  <div class="ko-card" id="wochen-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Psychologie und Hände je Woche</h3>
+    <div class="ko-legend"><span><span class="ko-sw" data-draw="sw" data-i="0"></span>Psychologie</span><span><span class="ko-sw" data-draw="sw" data-i="1"></span>Hände</span></div>
+    <div class="ko-chart" data-draw="wochen" data-source="verlauf"></div>
+    <p class="ko-note">Ein Punkt je wöchentlicher Aktualisierung; die Reihe beginnt im November 2026.</p>
+  </div>
+  <details class="ko-mehr">
+    <summary>Rückwärtstests: Wendepunkte, Renditen je Regime, Liquidität, Panik</summary>
+  <div class="ko-card" id="backtest-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Trefferquote an allen Korrekturen ab 10 %</h3>
+    <p class="ko-signal">Vor <span data-draw="val" data-source="backtestsumme" data-field="hochs_treffer" data-row="0">—</span> von <span data-draw="val" data-source="backtestsumme" data-field="hochs" data-row="0">—</span> Hochs lag das Zins-Geld im Jahr davor im Schnitt unter null; vor <span data-draw="val" data-source="backtestsumme" data-field="tiefs_treffer" data-row="0">—</span> von <span data-draw="val" data-source="backtestsumme" data-field="tiefs" data-row="0">—</span> Tiefs über null.</p>
+    <p class="ko-note">Treffer insgesamt: im Jahr davor <span data-draw="val" data-source="backtestsumme" data-field="jahr_txt" data-row="0">—</span>; mit Kostolanys Verzögerung (Schnitt 9–12 Monate davor) <span data-draw="val" data-source="backtestsumme" data-field="lag_txt" data-row="0">—</span>; einschließlich Kredit, ab 2008, <span data-draw="val" data-source="backtestsumme" data-field="kredit_txt" data-row="0">—</span>. Nur die großen, benannten Wendepunkte: <span data-draw="val" data-source="backtestsumme" data-field="gross_jahr_txt" data-row="0">—</span> im Jahr davor, <span data-draw="val" data-source="backtestsumme" data-field="gross_lag_txt" data-row="0">—</span> mit Verzögerung.</p>
+    <p class="ko-note">Hoch = höchster Wochenschluss vor einem Rückgang um mindestens 10 %; Tief = tiefster Schluss, bis das Hoch zurückerobert ist oder der Index 20 % über dem Tief steht. Ein Hoch ohne bestätigtes Tief ist „offen“.</p>
+    <div class="ko-scroll">
+      <table class="ko-table" id="tabelle-backtest" data-source="backtest" data-row-key="datum">
+        <thead><tr><th data-field="datum_txt">Datum</th><th data-field="typ">Typ</th><th data-field="ereignis">Ereignis</th><th data-field="geld_monat">Zins-Geld im Monat</th><th data-field="schnitt12">Ø Jahr davor</th><th data-field="treffer">Treffer?</th><th data-field="schnitt_lag">Ø 9–12 M. davor</th><th data-field="treffer_lag">Treffer?</th><th data-field="schnitt_kredit">Ø Jahr davor mit Kredit</th><th data-field="treffer_kredit">Treffer?</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="backtest"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="ko-card" id="regime-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>S&amp;P 500 nach Geld-Regime</h3>
+    <div class="ko-scroll">
+      <table class="ko-table" id="tabelle-regime" data-source="regimerendite" data-row-key="id">
+        <thead><tr><th data-field="variante">Rechnung</th><th data-field="regime">Geld</th><th data-field="monate">Monate</th><th data-field="r6_txt">Ø nach 6 M.</th><th data-field="r12_txt">Ø nach 12 M.</th><th data-field="r12_median_txt">Median 12 M.</th><th data-field="anteil_pos">12 M. im Plus %</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="regimerendite"></tbody>
+      </table>
+    </div>
+    <p class="ko-note">Kursveränderung ohne Dividenden nach jedem Monatsende, gruppiert nach dem Geld-Regime dieses Monats. Die Zeitfenster überlappen; die Monate sind keine unabhängigen Beobachtungen.</p>
+  </div>
+  <div class="ko-card" id="geldtest-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Was Geld und Liquidität historisch bedeuteten</h3>
+    <div class="ko-scroll">
+      <table class="ko-table" id="tabelle-geldtest" data-source="geldtest" data-row-key="id">
+        <thead><tr><th data-field="mass">Maß</th><th data-field="zustand_txt">Zustand</th><th data-field="heute">Heute</th><th data-field="monate">Monate</th><th data-field="r12_txt">Ø nach 12 M.</th><th data-field="r12_median_txt">Median 12 M.</th><th data-field="anteil_pos">12 M. im Plus %</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="geldtest"></tbody>
+      </table>
+    </div>
+    <p class="ko-note">S&amp;P 500 ohne Dividenden in den 12 Monaten nach jedem Monatsende, gruppiert nach dem damaligen Zustand. Liquiditätsdaten ab 1996 bzw. 2003 (Fed-Bilanz) und 2003 (Realzins), mit Veröffentlichungsverzug gerechnet; die FRED-Reihen sind heutige, revidierte Stände. Die Fenster überlappen, deshalb sind Unterschiede von wenigen Prozentpunkten Zufall.</p>
+  </div>
+  <div class="ko-card" id="panik-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Panik und Euphorie – rückwärts geprüft (ab 2005)</h3>
+    <p class="ko-signal">Panik-Signal rund um ein Tief: <span data-draw="val" data-source="panikwendesumme" data-field="tiefs" data-row="0">—</span> Tiefs. Euphorie-Signal in den 8 Wochen vor einem Hoch: <span data-draw="val" data-source="panikwendesumme" data-field="hochs" data-row="0">—</span> Hochs.</p>
+    <div class="ko-scroll">
+      <table class="ko-table" id="tabelle-panik" data-source="paniktest" data-row-key="id">
+        <thead><tr><th data-field="mass">Signal</th><th data-field="zustand_txt">Zustand</th><th data-field="heute">Heute</th><th data-field="wochen">Wochen</th><th data-field="r12_txt">Ø nach 52 W.</th><th data-field="r12_median_txt">Median</th><th data-field="anteil_pos">im Plus %</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="paniktest"></tbody>
+      </table>
+    </div>
+    <div class="ko-scroll" style="margin-top: var(--cds-gap-sm)">
+      <table class="ko-table" id="tabelle-panikwende" data-source="panikwende" data-row-key="datum">
+        <thead><tr><th data-field="datum_txt">Datum</th><th data-field="typ">Typ</th><th data-field="ereignis">Ereignis</th><th data-field="vix_max">VIX im Fenster (Tief: höchster, Hoch: niedrigster)</th><th data-field="signal">Signal?</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="panikwende"></tbody>
+      </table>
+    </div>
+    <p class="ko-note">Zwei der sieben Signale des Extrem-Messers lassen sich mit freien Daten rückwärts prüfen: VIX (Google Finance, ab 2004) und Abstand vom 52-Wochen-Hoch. Die Umfragewerte (AAII, Fear &amp; Greed, BofA, Margin) fehlen in der Rückrechnung.</p>
+  </div>
+  </details>
+  <details class="ko-mehr">
+    <summary>Robustheit der Schwellen und Live-Protokoll</summary>
+  <div class="ko-card" id="robust-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Robustheit der Schwellen</h3>
+    <p class="ko-signal" data-draw="val" data-source="robustsumme" data-field="text" data-row="0">—</p>
+    <div class="ko-scroll">
+      <table class="ko-table" id="tabelle-robust" data-source="robustheit" data-row-key="id">
+        <thead><tr><th data-field="variante">Schwellen</th><th data-field="geld">Geld</th><th data-field="psych">Psychologie</th><th data-field="haende">Hände</th><th data-field="ei">Ei</th><th data-field="treffer_j">Treffer Jahr davor</th><th data-field="treffer_v">Treffer 9–12 M.</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="robustheit"></tbody>
+      </table>
+    </div>
+    <p class="ko-note">Jede Schwelle wird um 20 % zu ihrem Neutralpunkt hin oder davon weg verschoben (z. B. VIX-Neutralpunkt 19, Kassenquote 4,5 %, Fear &amp; Greed 50). Fest bleiben Umsatzregel, Gewinnreaktion, Extrem-Messer, Ei-Regeln und die Urteilsgrenzen.</p>
+  </div>
+  <div class="ko-card" id="protokoll-karte" data-embeddable style="margin-top: var(--cds-gap-md)">
+    <h3>Live-Protokoll</h3>
+    <div class="ko-scroll">
+      <table class="ko-table" id="tabelle-protokoll" data-source="protokolltab" data-row-key="datum">
+        <thead><tr><th data-field="datum_txt">Woche</th><th data-field="geld">Geld</th><th data-field="psychologie">Psychologie</th><th data-field="haende">Hände</th><th data-field="ei">Ei</th><th data-field="sp500">S&amp;P 500</th><th data-field="seither">seither</th><th data-field="nach3">nach 3 M.</th><th data-field="nach6">nach 6 M.</th><th data-field="nach12">nach 12 M.</th></tr></thead>
+        <tbody data-draw="tabelle" data-ds="protokolltab"></tbody>
+      </table>
+    </div>
+    <p class="ko-note">Jeden Samstag hält die wöchentliche Aufgabe die Urteile fest, so wie die Seite sie an diesem Tag berechnet. Spätere Regeländerungen schreiben das Protokoll nicht um; so lässt sich ohne Rückschaufehler prüfen, was der Beobachter taugt.</p>
+  </div>
+  </details>
+</section>
+
+<details id="methode">
+  <summary>Methode, Datenquellen und Grenzen</summary>
+  <p>Alle Wertungen folgen festen Regeln, die in den Tabellen in der Spalte „Regel“ stehen; die Seite rechnet sie selbst. Live kommen Zinsen und Realzinsen vom US-Finanzministerium sowie S&amp;P 500, VIX, USD/JPY, HYG/IEF und SPY-Umsatz von Google Finance über das Google Sheet „Kostolany-Daten“. Die Marktbreite (RSP gegen SPY) und die Kredit-Historie (HYG und IEF seit 2007) kommen aus dem Sheet „Kostolany-Breite“. Wöchentlich gepflegt werden AAII, Fear &amp; Greed, BofA-Fondsmanager-Umfrage, Geldmenge M2, Fed-Bilanz, Inflation, Börsengänge, Gewinnreaktionen und die Nachrichtenreaktion; monatlich die FINRA-Kredite. Fehlt ein Wert in einer Woche, schreibt die Seite den letzten bekannten Wert mit seinem Stand-Datum fort; die Spalte „Stand“ markiert Werte, die älter sind als für ihre Quelle üblich.</p>
+  <ul>
+    <li>Die Notenbank wird über den 3-Monats-Zins gemessen, weil er dem Leitzins folgt und bis 1996 zurück verfügbar ist. FRED und Stooq lassen sich aus Google Sheets nicht abrufen.</li>
+    <li>Nicht enthalten, weil es keine frei abrufbare Quelle gibt: NAAIM-Index (seit August 2026 kostenpflichtig), Optionsumsätze der Privatanleger, Mittelzuflüsse in Aktien-ETFs, Aktienquote der Haushalte.</li>
+    <li>Der Rückwärtstest prüft den Zins-Teil des Geldes, ab 2008 zusätzlich mit Kredit; er zeigt, ob die Richtung stimmte, nicht wie gut ein Handelssystem gewesen wäre. HYG und IEF sind Kurse ohne Ausschüttungen; weil HYG mehr ausschüttet, zeigt das Verhältnis über 3 Monate einen leichten Abwärtsdrift von etwa 0,5 Prozentpunkten.</li>
+    <li>Bei Gleichstand im Ei entscheidet die Richtung der 200-Tage-Linie: steigt sie noch, spricht das für B1 (frühe Korrektur), fällt sie, für B2.</li>
+    <li>Ei-Regeln nach dem Panik-Test (21.12.2026): Die rückwärts geprüfte Kombination VIX ≥ 30 und ≥ 15 % unter dem Hoch bringt B3 drei Punkte; drei Signale des Extrem-Messers zählen nur noch einen. Euphorie-Signale, die im Test kaum etwas vorhersagten, bringen A3 einen statt zwei Punkte.</li>
+    <li>Das Zins-Geld-Regime der Uhr gilt erst als gewechselt, wenn der neue Zustand zwei Monate in Folge besteht; das verhindert Flattern um die Grenze ±0,4.</li>
+    <li>Die Wochenschlusskurse des S&amp;P 500 (ab November 1996) kommen aus dem Sheet „Kostolany-Kurse“, die des VIX (ab April 2004) aus „Kostolany-VIX“. Daraus berechnet die Seite die Korrekturen ab 10 %, die Renditen je Regime und den Panik-Test.</li>
+    <li>Liquidität: Geldmenge M2, nominales BIP, Geldmarktfonds, Fed-Bilanz, Treasury-Konto und Reverse Repo aus FRED; Gewinne je Aktie des S&amp;P 500 aus den Shiller-Daten (github.com/datasets/s-and-p-500). Die Gewinnrendite rechnet die Seite mit drei Monaten Verzug aus Gewinn und aktuellem Kurs.</li>
+    <li>Kostolany selbst betont, dass sich die Phase nur mit Fingerspitzengefühl bestimmen lässt. Der Beobachter ist eine Entscheidungshilfe, keine Anlageberatung.</li>
+  </ul>
+</details>
+</div>
+<script>
+/* ---------- Hilfsfunktionen und feste Kostolany-Regeln ---------- */
+(function () {
+  const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $'], minus: '−' });
+  const K = {};
+  K.loc = loc;
+  K.f = (n, d) => (n == null || isNaN(n) ? '—' : loc.format(',.' + d + 'f')(n));
+  K.pct = (n, d) => (n == null || isNaN(n) ? '—' : (n > 0 ? '+' : '') + loc.format(',.' + (d == null ? 1 : d) + 'f')(n) + ' %');
+  K.num = (v) => {
+    if (v == null) return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    let s = String(v).trim();
+    if (!s || /fehler|#n\/a|#ref|#value|#div/i.test(s)) return null;
+    if (/^-?\d+,\d+$/.test(s)) s = s.replace(',', '.');
+    const n = Number(s);
+    return isFinite(n) ? n : null;
+  };
+  K.clamp = (x) => Math.max(-2, Math.min(2, x));
+  /* Regeln als Daten: [Vergleich, Schwelle, Wertung]. K.SKALA verschiebt jede Schwelle zum Neutralpunkt (basis) hin (< 1, empfindlicher) oder davon weg (> 1, träger); für die Robustheitsprüfung. */
+  K.SKALA = 1;
+  K.stufe = (x, regeln, basis) => {
+    const b = basis || 0;
+    for (const r of regeln) {
+      if (typeof r[0] === 'function') { if (r[0](x)) return r[1]; continue; }
+      const [op, t0, s] = r, t = b + (t0 - b) * K.SKALA;
+      if ((op === '>=' && x >= t) || (op === '<=' && x <= t) || (op === '<' && x < t) || (op === '>' && x > t)) return s;
+    }
+    return 0;
+  };
+  K.mittel = (rows) => {
+    const g = rows.filter((r) => r.score != null && r.gewicht > 0);
+    const w = d3.sum(g, (r) => r.gewicht);
+    return w ? Math.round((d3.sum(g, (r) => r.score * r.gewicht) / w) * 100) / 100 : null;
+  };
+  K.urteil = (faktor, m) => {
+    if (m == null) return '—';
+    if (faktor === 'Hände') {
+      if (m <= -1) return 'klar überkauft (zittrige Hände)';
+      if (m <= -0.4) return 'überkauft (zittrige Hände)';
+      if (m < 0.4) return 'im Übergang';
+      if (m < 1) return 'überverkauft (feste Hände)';
+      return 'klar überverkauft (feste Hände)';
+    }
+    if (m <= -1) return 'klar negativ';
+    if (m <= -0.4) return 'negativ';
+    if (m < 0.4) return 'neutral';
+    if (m < 1) return 'positiv';
+    return 'klar positiv';
+  };
+  K.regime = (m) => (m == null ? null : m <= -0.4 ? 'negativ' : m >= 0.4 ? 'positiv' : 'neutral');
+  K.klasse = (m) => (m == null ? 'ko-neu' : m <= -0.4 ? 'ko-neg' : m >= 0.4 ? 'ko-pos' : 'ko-neu');
+  K.monatPlus = (ym, n) => { const [y, m] = ym.split('-').map(Number); const t = y * 12 + (m - 1) + n; return Math.floor(t / 12) + '-' + String((t % 12) + 1).padStart(2, '0'); };
+  K.monatTxt = (ym) => { if (!ym) return '—'; const [y, m] = ym.split('-'); return ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'][Number(m) - 1] + ' ' + y; };
+  K.datumTxt = (iso) => { if (!iso) return '—'; const p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(iso); };
+
+  /* Fortschreiben: fehlende Werte einer Woche übernimmt die Seite aus der Vorwoche (mit deren Stand-Datum) */
+  K.fortschreiben = (manuell) => {
+    const rows = (manuell || []).slice().sort((a, b) => (a.datum < b.datum ? -1 : 1));
+    const out = [];
+    rows.forEach((r, i) => {
+      const o = Object.assign({}, r), prev = out[i - 1];
+      if (prev) Object.keys(prev).forEach((k) => { if (o[k] == null) o[k] = prev[k]; });
+      out.push(o);
+    });
+    return out;
+  };
+  K.aktuell = (manuell) => { const f = K.fortschreiben(manuell); return f[f.length - 1] || {}; };
+  /* Datenalter: Stand-Datum (YYYY-MM-DD oder YYYY-MM = Monatsende) gegen heute */
+  K.heute = () => new Date().toISOString().slice(0, 10);
+  K.standIso = (s) => {
+    if (!s) return null;
+    s = String(s);
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    if (/^\d{4}-\d{2}$/.test(s)) { const [y, m] = s.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }
+    return null;
+  };
+  K.alter = (stand, maxTage) => {
+    const iso = K.standIso(stand);
+    if (!iso) return { stand_txt: '—', tage: null, veraltet: 'nein' };
+    const tage = Math.round((Date.parse(K.heute()) - Date.parse(iso)) / 86400000);
+    const alt = maxTage != null && tage > maxTage;
+    return { stand_txt: K.datumTxt(iso) + (alt ? ' · veraltet' : ''), tage, veraltet: alt ? 'ja' : 'nein' };
+  };
+  /* CSV-Antwort eines Google-Sheet-Exports (Text oder Base64) in Kennzahl/Wert-Zeilen */
+  K.kennzahlenCsv = ({ answer, items }) => {
+    const texte = [];
+    const sammle = (x, tiefe) => {
+      if (x == null || tiefe > 6) return;
+      if (typeof x === 'string') { texte.push(x); return; }
+      if (Array.isArray(x)) { x.forEach((y) => sammle(y, tiefe + 1)); return; }
+      if (typeof x === 'object') Object.values(x).forEach((y) => sammle(y, tiefe + 1));
+    };
+    sammle(answer, 0); sammle(items, 0);
+    let csv = null;
+    for (const t of texte) {
+      if (/^kennzahl,/m.test(t)) { csv = t; break; }
+      const b = t.replace(/\s/g, '');
+      if (b.length > 40 && /^[A-Za-z0-9+/=_-]+$/.test(b)) {
+        try {
+          const bin = atob(b.replace(/-/g, '+').replace(/_/g, '/'));
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          const txt = new TextDecoder('utf-8').decode(bytes);
+          if (/^\uFEFF?kennzahl,/m.test(txt)) { csv = txt.replace(/^\uFEFF/, ''); break; }
+        } catch (e) { /* kein Base64 */ }
+      }
+    }
+    if (!csv) throw new Error('Die Antwort enthält keine Kennzahlen-Tabelle. ' + (texte[0] || '').slice(0, 200));
+    const zeilen = [];
+    let feld = '', zeile = [], inQ = false;
+    for (let i = 0; i < csv.length; i++) {
+      const ch = csv[i];
+      if (inQ) {
+        if (ch === '"') { if (csv[i + 1] === '"') { feld += '"'; i++; } else inQ = false; }
+        else feld += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === ',') { zeile.push(feld); feld = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && csv[i + 1] === '\n') i++;
+        zeile.push(feld); zeilen.push(zeile); zeile = []; feld = '';
+      } else feld += ch;
+    }
+    if (feld || zeile.length) { zeile.push(feld); zeilen.push(zeile); }
+    const rows = zeilen.slice(1).filter((z) => z[0]).map((z) => ({ kennzahl: z[0], wert: K.num(z[1]), roh: z[1] || '', erlaeuterung: z[2] || '' }));
+    return { columns: ['kennzahl', 'wert', 'roh', 'erlaeuterung'], rows };
+  };
+  K.serienDatum = (v, roh) => (v > 30000 ? new Date(Date.UTC(1899, 11, 30) + v * 86400000).toISOString().slice(0, 10) : (roh || null));
+  /* Kredit-Wertung aus der 3-Monats-Veränderung von HYG/IEF (Gegenwart und Rückwärtstest gleich) */
+  K.kreditScore = (k3) => (k3 == null ? null : K.stufe(k3, [['<=', -3, -2], ['<=', -1, -1], ['>=', 3, 2], ['>=', 1, 1]]));
+
+  /* Zinsbasierte Geld-Komponenten (gelten für Gegenwart und Rückwärtstest gleich) */
+  K.zinsKomponenten = (z) => {
+    // z: {g3m, g3m6, g2y, g10y, r10, r106}
+    const out = [];
+    if (z.g3m != null && z.g3m6 != null && z.g2y != null) {
+      const d = z.g3m - z.g3m6, e = z.g2y - z.g3m;
+      const s1 = K.stufe(d, [['>=', 0.4, -2], ['>=', 0.1, -1], ['<=', -0.4, 2], ['<=', -0.1, 1]]);
+      const s2 = K.stufe(e, [['>=', 0.25, -1], ['<=', -0.25, 1]]);
+      out.push({ id: 'notenbank', score: K.clamp(s1 + s2), gewicht: 2, d, e });
+    } else out.push({ id: 'notenbank', score: null, gewicht: 2 });
+    if (z.r10 != null && z.r106 != null) {
+      const lvl = K.stufe(z.r10, [['>=', 2.0, -1], ['<=', 0.5, 1]], 1.25);
+      const tr = K.stufe(z.r10 - z.r106, [['>=', 0.3, -1], ['<=', -0.3, 1]]);
+      out.push({ id: 'anleihen', score: K.clamp(lvl + tr), gewicht: 1, dr: z.r10 - z.r106 });
+    } else out.push({ id: 'anleihen', score: null, gewicht: 1 });
+    if (z.g10y != null && z.g2y != null) {
+      const k = z.g10y - z.g2y;
+      out.push({ id: 'kurve', score: K.stufe(k, [['<', 0, -2], ['<', 0.5, -1], ['>', 1.5, 1]], 1), gewicht: 0.5, k });
+    } else out.push({ id: 'kurve', score: null, gewicht: 0.5 });
+    return out;
+  };
+  window.K = K;
+})();
+</script>
+<script>
+(function () {
+  const K = window.K;
+  K.marginYoY = (margin, datum) => {
+    const m = margin.slice().sort((a, b) => (a.monat < b.monat ? -1 : 1));
+    // FINRA veröffentlicht etwa zur Monatsmitte des Folgemonats
+    const gueltig = m.filter((r) => K.monatPlus(r.monat, 1) + '-15' <= String(datum || '9999-12-31'));
+    const letzt = gueltig[gueltig.length - 1];
+    if (!letzt) return { yoy: null };
+    const vj = m.find((r) => r.monat === K.monatPlus(letzt.monat, -12));
+    const rekord = d3.max(gueltig, (r) => Number(r.mrd));
+    return { monat: letzt.monat, mrd: Number(letzt.mrd), yoy: vj ? (Number(letzt.mrd) / Number(vj.mrd) - 1) * 100 : null, rekord, abstandRekord: (Number(letzt.mrd) / rekord - 1) * 100 };
+  };
+  const fertig = (rows) => { rows.forEach((r) => {
+    r.score_txt = r.score == null ? '—' : (r.score > 0 ? '+' : '') + r.score; r.gewicht_txt = K.f(r.gewicht, 1);
+    Object.assign(r, K.alter(r.stand, r.max_tage));
+  }); return rows; };
+  K.fertig = fertig;
+
+  window.KO_geld = (L, M, Q, EY) => {
+    Q = Q || {};
+    const K = window.K;
+    const z = K.zinsKomponenten(L);
+    const zf = (id) => z.find((x) => x.id === id);
+    const nb = zf('notenbank'), an = zf('anleihen'), ku = zf('kurve');
+    const rows = [];
+    rows.push({ id: 'notenbank', komponente: 'Notenbank: Geldmarktzins und Zinserwartung', gewicht: 2, score: nb.score,
+      wert: L.g3m != null ? '3M ' + K.f(L.g3m, 2) + ' % (vor 6 M. ' + K.f(L.g3m6, 2) + ' %), 2J ' + K.f(L.g2y, 2) + ' %' : '—',
+      regel: '3M-Zins über 6 Monate +0,1 → −1, +0,4 → −2 (Senkung umgekehrt); 2J − 3M ≥ +0,25 → −1 (Markt erwartet Erhöhungen), ≤ −0,25 → +1; Summe auf ±2 begrenzt',
+      quelle: 'US-Finanzministerium (Google Sheet)', stand: L.t_datum, max_tage: 5 });
+    const ey = EY != null ? EY : Q.ey, abst = ey != null && L.r10 != null ? ey - L.r10 : null;
+    rows.push({ id: 'renditeabstand', komponente: 'Aktien gegen Anleihen: Gewinnrendite minus 10J-Realzins', gewicht: 1,
+      score: abst == null ? null : K.stufe(abst, [['>=', 5.5, 2], ['>=', 4, 1], ['<=', 1, -2], ['<=', 2, -1]], 3),
+      wert: abst == null ? '—' : (abst > 0 ? '+' : '') + K.f(abst, 2) + ' Pp. (Gewinnrendite ' + K.f(ey, 2) + ' %, Realzins ' + K.f(L.r10, 2) + ' %)',
+      regel: 'Wie viel mehr bringt ein Dollar in Aktien als in inflationsgeschützten Anleihen? ≥ 4 Pp. → +1, ≥ 5,5 → +2; ≤ 2 → −1, ≤ 1 → −2',
+      quelle: 'Shiller-Gewinne (Datensatz Liquidität), Kurs und Realzins live', stand: L.r_datum, max_tage: 35 });
+    rows.push({ id: 'anleihen', komponente: 'Anleihen als Konkurrenz (10J-Realzins)', gewicht: 0.5, score: an.score,
+      wert: L.r10 != null ? K.f(L.r10, 2) + ' % (vor 6 M. ' + K.f(L.r106, 2) + ' %)' : '—',
+      regel: 'Realzins ≥ 2,0 % → −1, ≤ 0,5 % → +1; Anstieg über 6 Monate ≥ 0,3 Pp. → −1, Rückgang ≥ 0,3 → +1',
+      quelle: 'US-Finanzministerium (Google Sheet)', stand: L.r_datum, max_tage: 5 });
+    rows.push({ id: 'kurve', komponente: 'Zinskurve 10J − 2J', gewicht: 0.5, score: ku.score,
+      wert: ku.k != null ? (ku.k > 0 ? '+' : '') + K.f(ku.k, 2) + ' Pp.' : '—',
+      regel: 'invers (< 0) → −2; flach (< 0,5) → −1; steil (> 1,5) → +1',
+      quelle: 'US-Finanzministerium (Google Sheet)', stand: L.t_datum, max_tage: 5 });
+    rows.push({ id: 'kredit', komponente: 'Kredit: Hochzins- gegen Staatsanleihen (HYG/IEF)', gewicht: 1,
+      score: K.kreditScore(L.kredit3m),
+      wert: L.kredit3m != null ? K.pct(L.kredit3m) + ' in 3 Monaten' : '—',
+      regel: 'Verhältnis HYG/IEF über 3 Monate ≤ −1 % → −1, ≤ −3 % → −2 (Kredit wird knapper); Anstieg umgekehrt',
+      quelle: 'Google Finance (Google Sheet)', stand: L.markt_datum, max_tage: 5 });
+    rows.push({ id: 'ueberschuss', komponente: 'Überschussliquidität: Geldmenge M2 minus nominales BIP-Wachstum', gewicht: 1,
+      score: Q.ueber == null ? null : K.stufe(Q.ueber, [['>=', 3, 2], ['>=', 1, 1], ['<=', -3, -2], ['<=', -1, -1]]),
+      wert: Q.ueber == null ? '—' : (Q.ueber > 0 ? '+' : '') + K.f(Q.ueber, 1) + ' Pp. (M2 ' + K.pct(Q.m2_yoy) + ' ' + K.monatTxt(Q.m2_stand) + ', BIP ' + K.pct(Q.gdp_yoy) + ' Q' + (Math.floor((Number(String(Q.gdp_stand).slice(5, 7)) - 1) / 3) + 1) + '/' + String(Q.gdp_stand).slice(0, 4) + ')',
+      regel: 'Kostolany: Geld, das die Wirtschaft nicht braucht, fließt an die Börse. ≥ +1 Pp. → +1, ≥ +3 → +2; ≤ −1 → −1, ≤ −3 → −2',
+      quelle: 'Fed H.6 und BEA über FRED, Datensatz Liquidität', stand: Q.m2_stand, max_tage: 60 });
+    rows.push({ id: 'nettoliq', komponente: 'Netto-Liquidität der Fed (Bilanz − Treasury-Konto − Reverse Repo) über 6 Monate', gewicht: 1,
+      score: Q.nl6 == null ? null : K.stufe(Q.nl6, [['>=', 5, 2], ['>=', 2, 1], ['<=', -5, -2], ['<=', -2, -1]]),
+      wert: Q.nl6 == null ? '—' : K.pct(Q.nl6) + ' (' + K.f(Q.nettoliq / 1e6, 2) + ' Bio. $)',
+      regel: 'Wachstum ≥ 2 % → +1, ≥ 5 % → +2; Schrumpfen ≤ −2 % → −1, ≤ −5 % → −2',
+      quelle: 'Fed H.4.1 und Fed New York über FRED, Datensatz Liquidität', stand: Q.liq_stand || Q.monat, max_tage: 14 });
+    rows.push({ id: 'reserve', komponente: 'Geparktes Geld: Geldmarktfonds im Verhältnis zum S&P 500', gewicht: 0.5,
+      score: Q.reserve_pct == null ? null : K.stufe(Q.reserve_pct, [['>=', 80, 1], ['<=', 20, -1]], 50),
+      wert: Q.reserve_pct == null ? '—' : K.f(Q.mmf / 1e6, 2) + ' Bio. $ in Geldmarktfonds; ' + Q.reserve_pct + '. Perzentil der letzten 10 Jahre',
+      regel: 'Viel Geld wartet am Rand (≥ 80. Perzentil) → +1; wenig (≤ 20.) → −1',
+      quelle: 'Fed Z.1 über FRED (quartalsweise, ca. 5 Monate Verzug)', stand: Q.mmf_stand, max_tage: 200 });
+    rows.push({ id: 'inflation', komponente: 'Inflation (CPI) – zwingt die Fed zum Handeln', gewicht: 0.5,
+      score: M.cpi_yoy == null ? null : K.stufe(M.cpi_yoy, [['>=', 5, -2], ['>=', 3.5, -1], ['<=', 2, 1]], 2.75),
+      wert: M.cpi_yoy != null ? K.f(M.cpi_yoy, 1) + ' %' + (M.cpi_stand ? ' (' + M.cpi_stand + ')' : '') : '—',
+      regel: '≥ 3,5 % → −1, ≥ 5 % → −2, ≤ 2 % → +1',
+      quelle: 'BLS, wöchentlich gepflegt', stand: M.cpi_datum, max_tage: 45 });
+    rows.push({ id: 'yen', komponente: 'Yen-Carry-Trade (USD/JPY)', gewicht: 0.5,
+      score: L.yen3m == null ? null : K.stufe(L.yen3m, [['<=', -7, -2], ['<=', -3, -1]]),
+      wert: L.usdjpy != null ? K.f(L.usdjpy, 1) + ' (' + K.pct(L.yen3m) + ' in 3 M.)' : '—',
+      regel: 'Fällt USD/JPY in 3 Monaten um ≥ 3 % (starker Yen) → −1, ≥ 7 % → −2',
+      quelle: 'Google Finance (Google Sheet)', stand: L.markt_datum, max_tage: 5 });
+    const ipoQ = M.ipo_12m != null && M.ipo_vorjahr ? M.ipo_12m / M.ipo_vorjahr : null;
+    rows.push({ id: 'angebot', komponente: 'Aktienangebot (Börsengänge)', gewicht: 0.5,
+      score: ipoQ == null ? null : K.stufe(ipoQ, [['>=', 1.5, -1], ['<=', 0.7, 1]], 1),
+      wert: ipoQ != null ? K.f(M.ipo_12m, 0) + ' Mrd. $ gegenüber ' + K.f(M.ipo_vorjahr, 0) + ' Mrd. $ im Vorjahr' : '—',
+      regel: 'IPO-Volumen ≥ 1,5-fach des Vorjahres → −1 (Angebot drückt), ≤ 0,7-fach → +1',
+      quelle: 'Renaissance Capital, wöchentlich gepflegt', stand: M.ipo_datum, max_tage: 40 });
+    return K.fertig(rows);
+  };
+
+  window.KO_psych = (L, M) => {
+    const spread = M.aaii_bull != null && M.aaii_bear != null ? M.aaii_bull - M.aaii_bear : null;
+    return fertig([
+      { id: 'aaii', komponente: 'Privatanleger: AAII Bullen minus Bären', gewicht: 1,
+        score: spread == null ? null : K.stufe(spread, [['>=', 20, 2], ['>=', 10, 1], ['<=', -20, -2], ['<=', -10, -1]]),
+        wert: spread == null ? '—' : (spread > 0 ? '+' : '') + K.f(spread, 1) + ' Pp. (' + K.f(M.aaii_bull, 1) + ' % / ' + K.f(M.aaii_bear, 1) + ' %, Woche bis ' + K.datumTxt(M.aaii_woche) + ')',
+        regel: '≥ +10 → +1, ≥ +20 → +2, ≤ −10 → −1, ≤ −20 → −2', quelle: 'AAII, wöchentlich gepflegt', stand: M.aaii_woche, max_tage: 10 },
+      { id: 'feargreed', komponente: 'Fear-&-Greed-Index (CNN)', gewicht: 1,
+        score: M.feargreed == null ? null : K.stufe(M.feargreed, [['>=', 75, 2], ['>=', 56, 1], ['<=', 24, -2], ['<=', 44, -1]], 50),
+        wert: M.feargreed == null ? '—' : K.f(M.feargreed, 0) + ' von 100',
+        regel: 'CNN-Bänder: ≤ 24 → −2, ≤ 44 → −1, ≥ 56 → +1, ≥ 75 → +2', quelle: 'CNN via Presse, wöchentlich gepflegt', stand: M.feargreed_datum || M.datum, max_tage: 10 },
+      { id: 'vix', komponente: 'Volatilität (VIX)', gewicht: 1,
+        score: L.vix == null ? null : K.stufe(L.vix, [['<=', 13, 2], ['<=', 16, 1], ['>=', 30, -2], ['>=', 22, -1]], 19),
+        wert: L.vix == null ? '—' : K.f(L.vix, 2),
+        regel: '≤ 13 → +2 (sorglos), ≤ 16 → +1, ≥ 22 → −1, ≥ 30 → −2 (Angst)', quelle: 'Google Finance (Google Sheet)', stand: L.markt_datum || (L.vix != null ? M.datum : null), max_tage: 5 },
+      { id: 'fms', komponente: 'Fondsmanager: Aktien netto übergewichtet (BofA)', gewicht: 0.5,
+        score: M.fms_netto_ow == null ? null : K.stufe(M.fms_netto_ow, [['>=', 40, 2], ['>=', 20, 1], ['<=', -20, -2], ['<=', 0, -1]], 10),
+        wert: M.fms_netto_ow == null ? '—' : K.f(M.fms_netto_ow, 0) + ' %',
+        regel: '≥ 20 % → +1, ≥ 40 % → +2, ≤ 0 → −1, ≤ −20 % → −2; zählt halb, weil Profis weltweit befragt werden und Kostolanys „Publikum“ eher die Privatanleger sind', quelle: 'BofA FMS via Presse, monatlich', stand: M.fms_datum, max_tage: 40 }
+    ]);
+  };
+
+  window.KO_haende = (L, M, margin, B) => {
+    B = B || {};
+    const mg = K.marginYoY(margin, M.datum);
+    let umsatzScore = null, umsatzWert = '—', umsatzQuelle = '';
+    if (L.ret20 != null && L.vol_ratio != null) {
+      const r = L.ret20, v = L.vol_ratio;
+      umsatzScore = (r <= -3 && v >= 1.2) ? 1 : (r <= -3 && v < 0.9) ? -1 : (r >= 3 && v >= 1.2) ? -1 : (r >= 3 && v < 0.9) ? 1 : 0;
+      umsatzWert = 'SPY ' + K.pct(r) + ' in 20 Tagen, Umsatz ' + K.f(v, 2) + '-fach des 200-Tage-Ø';
+      umsatzQuelle = 'Google Finance (Google Sheet)';
+    } else if (M.umsatz) {
+      umsatzScore = { fallend_gross: 1, fallend_klein: -1, steigend_gross: -1, steigend_klein: 1 }[M.umsatz] || 0;
+      umsatzWert = { fallend_gross: 'fallend bei großem Umsatz', fallend_klein: 'fallend bei kleinem Umsatz', steigend_gross: 'steigend bei großem Umsatz', steigend_klein: 'steigend bei kleinem Umsatz', neutral: 'unauffällig' }[M.umsatz] || M.umsatz;
+      umsatzQuelle = 'wöchentlich gepflegt';
+    }
+    const ed = M.earn_neg != null && M.earn_neg_avg != null ? M.earn_neg - M.earn_neg_avg : null;
+    const ep = M.earn_pos != null && M.earn_pos_avg != null ? M.earn_pos - M.earn_pos_avg : null;
+    const earnScore = ed == null && ep == null ? null : K.clamp((ed == null ? 0 : ed >= 1 ? 1 : ed <= -1 ? -1 : 0) + (ep == null ? 0 : ep <= -0.5 ? -1 : ep >= 0.5 ? 1 : 0));
+    return fertig([
+      { id: 'margin', komponente: 'Wertpapierkredite (Margin Debt) zum Vorjahr', gewicht: 1,
+        score: mg.yoy == null ? null : K.stufe(mg.yoy, [['>=', 30, -2], ['>=', 15, -1], ['<=', -20, 2], ['<=', -5, 1]], 5),
+        wert: mg.yoy == null ? '—' : K.pct(mg.yoy) + ' (' + K.f(mg.mrd, 0) + ' Mrd. $, ' + K.monatTxt(mg.monat) + '; ' + K.pct(mg.abstandRekord) + ' zum Rekord)',
+        regel: '≥ +15 % → −1, ≥ +30 % → −2 (Zittrige kaufen auf Kredit); ≤ −5 % → +1, ≤ −20 % → +2', quelle: 'FINRA, monatlich gepflegt', stand: mg.monat, max_tage: 50 },
+      { id: 'kreditabbau', komponente: 'Abbau der Wertpapierkredite vom Rekord', gewicht: 0.5,
+        score: mg.abstandRekord == null ? null : K.stufe(mg.abstandRekord, [['<=', -20, 2], ['<=', -10, 1]]),
+        wert: mg.abstandRekord == null ? '—' : K.pct(mg.abstandRekord) + ' (' + K.f(mg.mrd, 0) + ' gegen ' + K.f(mg.rekord, 0) + ' Mrd. $)',
+        regel: '≥ 10 % unter dem Rekord → +1, ≥ 20 % → +2: Zittrige haben verkauft oder wurden aus den Krediten gedrängt, die Aktien wandern zu festen Händen; zählt halb, weil es dieselbe Quelle wie die Vorjahresregel ist', quelle: 'FINRA, monatlich gepflegt', stand: mg.monat, max_tage: 50 },
+      { id: 'kasse', komponente: 'Kassenquote der Fondsmanager (BofA)', gewicht: 1,
+        score: M.fms_cash == null ? null : K.stufe(M.fms_cash, [['<=', 3.5, -2], ['<=', 4.0, -1], ['>=', 6.0, 2], ['>=', 5.0, 1]], 4.5),
+        wert: M.fms_cash == null ? '—' : K.f(M.fms_cash, 1) + ' %',
+        regel: '≤ 4,0 % → −1 (BofA-Verkaufssignal), ≤ 3,5 % → −2; ≥ 5,0 % → +1, ≥ 6,0 % → +2', quelle: 'BofA FMS via Presse, monatlich', stand: M.fms_datum, max_tage: 40 },
+      { id: 'earnings', komponente: 'Reaktion auf Gewinnüberraschungen (S&P 500)', gewicht: 1, score: earnScore,
+        wert: ed == null ? '—' : 'Enttäuschung ' + K.pct(M.earn_neg) + ' (Ø ' + K.pct(M.earn_neg_avg) + '), Übertreffen ' + K.pct(M.earn_pos) + ' (Ø ' + K.pct(M.earn_pos_avg) + ')',
+        regel: 'Enttäuschungen ≥ 1 Pp. milder bestraft als üblich → +1, härter → −1; gute Zahlen ≥ 0,5 Pp. schwächer belohnt → −1, stärker → +1', quelle: 'FactSet, je Berichtssaison', stand: M.earn_datum, max_tage: 120 },
+      { id: 'umsatz', komponente: 'Kostolanys Umsatzregel', gewicht: 1, score: umsatzScore, wert: umsatzWert,
+        regel: 'Fallen bei großem Umsatz → +1 (Wende nah), Fallen bei kleinem → −1; Steigen bei großem → −1, Steigen bei kleinem → +1 (Schwellen: ±3 % in 20 Tagen, Umsatz ≥ 1,2- bzw. < 0,9-fach)', quelle: umsatzQuelle, stand: umsatzQuelle.startsWith('Google') ? (L.markt_datum || M.datum) : M.datum, max_tage: umsatzQuelle.startsWith('Google') ? 5 : 10 },
+      { id: 'breite', komponente: 'Marktbreite: gleich gewichteter gegen normalen S&P 500 (RSP/SPY)', gewicht: 1,
+        score: B.breite3m == null ? null : K.stufe(B.breite3m, [['<=', -6, -2], ['<=', -3, -1], ['>=', 3, 1]]),
+        wert: B.breite3m == null ? '—' : K.pct(B.breite3m) + ' in 3 Monaten, ' + K.pct(B.breite20) + ' in 20 Tagen',
+        regel: 'Bleibt der Durchschnittswert in 3 Monaten ≥ 3 % hinter dem Index zurück → −1, ≥ 6 % → −2 (wenige Modewerte tragen den Markt, typisch für Zittrige); liegt er ≥ 3 % vorn → +1 (breite Basis)', quelle: 'Google Finance (Sheet Kostolany-Breite)', stand: B.abruf ? String(B.abruf).slice(0, 10) : null, max_tage: 5 },
+      { id: 'nachrichten', komponente: 'Reaktion auf Nachrichten', gewicht: 1,
+        score: M.nachrichten ? ({ schlecht_ignoriert: 1, gut_ignoriert: -1 }[M.nachrichten] || 0) : null,
+        wert: M.nachrichten ? ({ schlecht_ignoriert: 'schlechte Nachrichten verpuffen', gut_ignoriert: 'gute Nachrichten verpuffen', neutral: 'unauffällig' }[M.nachrichten] || M.nachrichten) : '—',
+        regel: 'Schlechte Nachrichten drücken nicht mehr → +1; gute Nachrichten heben nicht mehr → −1', quelle: 'wöchentlich gepflegt', stand: M.datum, max_tage: 10 }
+    ]);
+  };
+
+  window.KO_extreme = (L, M, margin) => {
+    const mg = K.marginYoY(margin, M.datum);
+    const dd = L.abstand_hoch != null ? -L.abstand_hoch : null;
+    const s = (id, signal, wert, wertTxt, panik, euph, pTxt, eTxt, quelle) => ({ id, signal, aktuell: wertTxt,
+      panik_schwelle: pTxt, euphorie_schwelle: eTxt, quelle,
+      zustand: wert == null ? 'keine Daten' : panik(wert) ? 'Panik' : euph(wert) ? 'Euphorie' : 'normal' });
+    return [
+      s('vix', 'VIX', L.vix, K.f(L.vix, 2), (x) => x >= 30, (x) => x <= 13, '≥ 30', '≤ 13', 'Google Finance'),
+      s('aaii_baeren', 'AAII Bären', M.aaii_bear, K.f(M.aaii_bear, 1) + ' %', (x) => x >= 50, () => false, '≥ 50 %', '—', 'AAII'),
+      s('aaii_bullen', 'AAII Bullen', M.aaii_bull, K.f(M.aaii_bull, 1) + ' %', () => false, (x) => x >= 50, '—', '≥ 50 %', 'AAII'),
+      s('feargreed', 'Fear & Greed', M.feargreed, K.f(M.feargreed, 0), (x) => x <= 20, (x) => x >= 80, '≤ 20', '≥ 80', 'CNN'),
+      s('kasse', 'Kassenquote Fondsmanager', M.fms_cash, K.f(M.fms_cash, 1) + ' %', (x) => x >= 5, (x) => x <= 4, '≥ 5,0 %', '≤ 4,0 %', 'BofA FMS'),
+      s('abstand', 'S&P 500 unter dem 52-Wochen-Hoch', dd, K.pct(L.abstand_hoch), (x) => x >= 15, (x) => x <= 2 && (L.ret1j || 0) >= 20, '≥ 15 % darunter', '≤ 2 % darunter und +20 % in 1 Jahr', 'Google Finance'),
+      s('margin', 'Margin Debt zum Vorjahr', mg.yoy, K.pct(mg.yoy), (x) => x <= -20, (x) => x >= 30, '≤ −20 %', '≥ +30 %', 'FINRA')
+    ];
+  };
+
+  window.KO_ei = (L, bewertung, ex, B) => {
+    B = B || {};
+    const get = (f) => (bewertung.find((r) => r.faktor === f) || {}).mittel;
+    const G = get('Geld'), P = get('Psychologie'), H = get('Hände');
+    const ok = L.sp500 != null && L.sma200 != null;
+    const ueber = ok && L.sp500 > L.sma200, steigend = L.sma200 != null && L.sma200_vor20 != null && L.sma200 > L.sma200_vor20;
+    const dd = L.abstand_hoch != null ? -L.abstand_hoch / 100 : null, r3 = L.ret3m != null ? L.ret3m / 100 : null;
+    const pkt = { A1: [], A2: [], A3: [], B1: [], B2: [], B3: [] };
+    const add = (ph, bed, n, txt) => { if (bed) pkt[ph].push([n, txt]); };
+    add('A1', ok && r3 != null && r3 > 0 && (!ueber || (dd != null && dd >= 0.05)), 2, 'Erholung nach Rückschlag');
+    add('A1', G != null && G >= 0.4, 1, 'Geld positiv'); add('A1', P != null && P <= -0.4, 1, 'Stimmung noch schlecht');
+    add('A1', H != null && H >= 0.4, 1, 'feste Hände'); add('A1', ex.panik >= 2, 1, 'Panik-Signale');
+    add('A2', ueber && steigend, 2, 'über steigender 200-Tage-Linie'); add('A2', dd != null && dd < 0.05, 1, 'nahe am Hoch');
+    add('A2', G != null && G > 0, 1, 'Geld nicht negativ'); add('A2', P != null && P > -0.4 && P < 1, 1, 'Stimmung gemäßigt');
+    add('A3', ueber, 1, 'über 200-Tage-Linie'); add('A3', dd != null && dd < 0.03, 1, 'am Hoch'); add('A3', ex.euphorie >= 2, 1, 'Euphorie-Signale (im Rückwärtstest schwach)');
+    add('A3', G != null && G <= -0.4, 1, 'Geld negativ'); add('A3', H != null && H <= -0.4, 1, 'zittrige Hände');
+    add('A3', B.breite3m != null && B.breite3m <= -3, 1, 'schmale Hausse');
+    add('B1', dd != null && dd >= 0.03 && dd < 0.10, 2, '3–10 % unter dem Hoch'); add('B1', ueber && !steigend, 1, '200-Tage-Linie dreht');
+    add('B1', G != null && G <= -0.4, 1, 'Geld negativ'); add('B1', H != null && H <= -0.4, 1, 'zittrige Hände'); add('B1', r3 != null && r3 < 0, 1, '3 Monate im Minus');
+    add('B1', ok && !ueber && steigend, 1, 'unter der noch steigenden 200-Tage-Linie');
+    add('B2', ok && (!ueber || (dd != null && dd >= 0.10)), 2, 'unter 200-Tage-Linie oder ≥ 10 % unter Hoch');
+    add('B2', r3 != null && r3 < 0, 1, '3 Monate im Minus'); add('B2', G != null && G <= -0.4, 1, 'Geld negativ'); add('B2', P != null && P <= -0.4, 1, 'Stimmung schlecht');
+    add('B2', ok && !ueber && L.sma200 != null && L.sma200_vor20 != null && !steigend, 1, '200-Tage-Linie fällt');
+    add('B3', L.vix != null && L.vix >= 30 && dd != null && dd >= 0.15, 3, 'geprüftes Panik-Signal: VIX ≥ 30 und ≥ 15 % unter Hoch'); add('B3', ex.panik >= 3, 1, 'mindestens 3 Panik-Signale des Extrem-Messers'); add('B3', dd != null && dd >= 0.15, 1, '≥ 15 % unter Hoch');
+    add('B3', H != null && H >= 0.4, 1, 'feste Hände'); add('B3', P != null && P <= -1, 1, 'Stimmung sehr schlecht');
+    const info = {
+      A1: ['Korrektur (aufwärts)', 'kleiner Umsatz, wenige Aktienbesitzer', 'Kaufen'],
+      A2: ['Begleitung (aufwärts)', 'Umsatz und Zahl der Besitzer steigen', 'Halten'],
+      A3: ['Übertreibung (aufwärts)', 'euphorischer Umsatz, Besitzerzahl maximal', 'Verkaufen'],
+      B1: ['Korrektur (abwärts)', 'kleiner Umsatz, Besitzer gehen langsam zurück', 'Verkaufen'],
+      B2: ['Begleitung (abwärts)', 'Umsatz steigt, Besitzerzahl niedrig', 'Abwarten, Bargeld halten'],
+      B3: ['Übertreibung (abwärts)', 'Panik, großer Umsatz, Zittrige verkaufen alles', 'Kaufen']
+    };
+    const sum = d3.sum(Object.values(pkt), (l) => d3.sum(l, (x) => x[0])) || 1;
+    return Object.keys(pkt).map((ph) => {
+      const p = d3.sum(pkt[ph], (x) => x[0]);
+      return { phase: ph, name: info[ph][0], merkmal: info[ph][1], handlung: info[ph][2], punkte: p,
+        prozent: Math.round((p / sum) * 100), begruendung: pkt[ph].length ? pkt[ph].map((x) => x[1] + ' (+' + x[0] + ')').join(', ') : '—' };
+    });
+  };
+})();
+</script>
+<script>
+/* ---------- Zeitreihen: Zins-Geld, Bestätigung, Korrekturen, Rückwärtstest ---------- */
+(function () {
+  const K = window.K;
+  K.monatAus = (td) => {
+    td = String(td || '');
+    if (/^\d{4}-\d{2}/.test(td)) return td.slice(0, 7);
+    if (/^\d{1,2}\.\d{1,2}\.\d{4}/.test(td)) { const p = td.split('.'); return p[2].slice(0, 4) + '-' + p[1].padStart(2, '0'); }
+    if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(td)) { const p = td.split('/'); return p[2].slice(0, 4) + '-' + p[0].padStart(2, '0'); }
+    return null;
+  };
+  /* Zins-Geld je Monat (und ab 2007 mit Kredit); der laufende Monat aus den Live-Daten */
+  K.zinsReihe = (historie, L) => {
+    const h = historie.slice().sort((a, b) => (a.monat < b.monat ? -1 : 1));
+    const idx = {}; h.forEach((r, i) => { idx[r.monat] = i; });
+    const kredit3m = (r) => {
+      const v = h[idx[K.monatPlus(r.monat, -3)]];
+      return r.hyg != null && r.ief != null && v && v.hyg != null && v.ief != null ? ((r.hyg / r.ief) / (v.hyg / v.ief) - 1) * 100 : null;
+    };
+    const mitKredit = (z, k3) => { const ks = K.kreditScore(k3); return ks == null ? null : K.mittel(z.concat([{ id: 'kredit', score: ks, gewicht: 1 }])); };
+    const out = h.map((r) => {
+      const v = h[idx[K.monatPlus(r.monat, -6)]];
+      const z = K.zinsKomponenten({ g3m: r.t_3m, g3m6: v ? v.t_3m : null, g2y: r.t_2y, g10y: r.t_10y, r10: r.r_10y, r106: v ? v.r_10y : null });
+      const k3 = kredit3m(r);
+      return { monat: r.monat, zinsgeld: K.mittel(z), geldkredit: mitKredit(z, k3), kredit: K.kreditScore(k3), notenbank: z[0].score, anleihen: z[1].score, kurve: z[2].score, quelle: 'Historie' };
+    }).filter((r) => r.zinsgeld != null);
+    if (L && L.g3m != null) {
+      const z = K.zinsKomponenten(L), m = K.mittel(z);
+      const monat = K.monatAus(L.t_datum) || (out.length ? K.monatPlus(out[out.length - 1].monat, 1) : null);
+      if (monat && m != null) {
+        const i = out.findIndex((r) => r.monat === monat);
+        const row = { monat, zinsgeld: m, geldkredit: mitKredit(z, L.kredit3m), kredit: K.kreditScore(L.kredit3m), notenbank: z[0].score, anleihen: z[1].score, kurve: z[2].score, quelle: 'live' };
+        if (i >= 0) out[i] = row; else out.push(row);
+      }
+    }
+    return out;
+  };
+  /* Bestätigtes Regime: ein Wechsel gilt erst, wenn der neue Zustand zwei Monate in Folge besteht; er zählt dann ab dem ersten dieser Monate */
+  K.regimeBestaetigt = (reihe, key) => {
+    let akt = null;
+    const out = [];
+    reihe.forEach((r, i) => {
+      const roh = K.regime(r[key]);
+      if (akt == null) akt = roh;
+      else if (roh !== akt && i > 0 && out[i - 1].regime_roh === roh) { akt = roh; out[i - 1].regime = roh; }
+      out.push(Object.assign({}, r, { regime_roh: roh, regime: akt }));
+    });
+    return out;
+  };
+  /* Korrekturen ab 10 %: Hoch = höchster Wochenschluss vor einem Rückgang um mindestens 10 %; Tief = tiefster Schluss, bis der Index das Hoch zurückerobert oder 20 % über dem Tief steht */
+  K.korrekturen = (kurse) => {
+    const k = kurse.slice().sort((a, b) => (a.woche < b.woche ? -1 : 1));
+    const punkte = [];
+    if (!k.length) return punkte;
+    let hoch = k[0], ep = null;
+    k.forEach((r) => {
+      if (!ep) {
+        if (r.close > hoch.close) hoch = r;
+        else if (r.close <= hoch.close * 0.9) ep = { hoch, tief: r };
+      } else {
+        if (r.close < ep.tief.close) ep.tief = r;
+        if (r.close >= ep.hoch.close || r.close >= ep.tief.close * 1.2) {
+          const rueck = (ep.tief.close / ep.hoch.close - 1) * 100;
+          punkte.push({ datum: ep.hoch.woche, typ: 'Hoch', kurs: ep.hoch.close, rueckgang: rueck });
+          punkte.push({ datum: ep.tief.woche, typ: 'Tief', kurs: ep.tief.close, rueckgang: rueck });
+          ep = null; hoch = r;
+        }
+      }
+    });
+    if (ep) punkte.push({ datum: ep.hoch.woche, typ: 'Hoch', kurs: ep.hoch.close, rueckgang: (ep.tief.close / ep.hoch.close - 1) * 100, offen: true });
+    return punkte;
+  };
+  /* Rückwärtstest je Wendepunkt: Schnitt im Jahr davor, 9–12 Monate davor, mit Kredit */
+  K.backtestZeilen = (zinsgeld, punkte) => {
+    const by = {}, byK = {};
+    zinsgeld.forEach((r) => { by[r.monat] = r.zinsgeld; byK[r.monat] = r.geldkredit; });
+    const sx = (x) => (x == null ? '—' : (x > 0 ? '+' : '') + K.f(x, 2));
+    const tr = (typ, x) => (x == null ? '—' : (typ === 'Hoch' ? x < 0 : x > 0) ? 'ja' : 'nein');
+    return punkte.map((w) => {
+      const m = w.datum.slice(0, 7);
+      const fenster = (q, a, b, min) => { const l = d3.range(a, b + 1).map((j) => q[K.monatPlus(m, j)]).filter((x) => x != null); return l.length >= min ? d3.mean(l) : null; };
+      const schnitt = fenster(by, -12, 0, 1), lag = fenster(by, -12, -9, 2), kr = fenster(byK, -12, 0, 10);
+      return Object.assign({}, w, { datum_txt: K.datumTxt(w.datum), geld_monat: sx(by[m]),
+        schnitt12: sx(schnitt), treffer: tr(w.typ, schnitt), schnitt_lag: sx(lag), treffer_lag: tr(w.typ, lag),
+        schnitt_kredit: sx(kr), treffer_kredit: tr(w.typ, kr) });
+    });
+  };
+  K.trefferSumme = (zeilen) => {
+    const z = (typ, f) => { const l = zeilen.filter((r) => (!typ || r.typ === typ) && r[f] !== '—'); return [l.length, l.filter((r) => r[f] === 'ja').length]; };
+    const [h, ht] = z('Hoch', 'treffer'), [t, tt] = z('Tief', 'treffer'), [n, nt] = z(null, 'treffer'), [nl, nlt] = z(null, 'treffer_lag'), [nk, nkt] = z(null, 'treffer_kredit');
+    return { hochs: h, hochs_treffer: ht, tiefs: t, tiefs_treffer: tt, n, n_treffer: nt, lag_n: nl, lag_treffer: nlt, kredit_n: nk, kredit_treffer: nkt,
+      jahr_txt: nt + ' von ' + n, lag_txt: nlt + ' von ' + nl, kredit_txt: nkt + ' von ' + nk };
+  };
+  /* Monatsschlusskurse aus Wochenschlüssen */
+  K.monatsKurse = (kurse) => {
+    const m = {};
+    kurse.slice().sort((a, b) => (a.woche < b.woche ? -1 : 1)).forEach((r) => { m[r.woche.slice(0, 7)] = r.close; });
+    return m;
+  };
+})();
+
+/* ---------- Liquidität: wie viel Geld bereitsteht ---------- */
+(function () {
+  const K = window.K;
+  /* Je Monat die Maße, mit Veröffentlichungsverzug: M2 1 Monat, BIP 4, Geldmarktfonds 5; Fed-Bilanz, Treasury-Konto und Reverse Repo am Monatsende */
+  K.liquiditaetReihe = (liq, kurse, historie) => {
+    const by = {}; liq.forEach((r) => { by[r.monat] = r; });
+    const px = K.monatsKurse(kurse || []);
+    const rz = {}; (historie || []).forEach((r) => { rz[r.monat] = r.r_10y; });
+    const monate = liq.map((r) => r.monat).sort();
+    const zuletzt = (feld, bis, max) => { for (let i = 0; i <= (max || 15); i++) { const m = K.monatPlus(bis, -i); if (by[m] && by[m][feld] != null) return [m, by[m][feld]]; } return [null, null]; };
+    const yoy = (feld, m) => (m && by[K.monatPlus(m, -12)] && by[K.monatPlus(m, -12)][feld] && by[m][feld] != null ? (by[m][feld] / by[K.monatPlus(m, -12)][feld] - 1) * 100 : null);
+    const nl = (m) => { const [mw, w] = zuletzt('walcl', m, 1), [, t] = zuletzt('tga', m, 1); if (w == null || t == null || mw !== m && !by[m]) return null; const [, r] = zuletzt('rrp', m, 1); return w - t - (m >= '2013-09' ? (r || 0) : 0) * 1000; };
+    const out = [];
+    const letzterKurs = Object.keys(px).sort().pop();
+    monate.forEach((m) => {
+      const [m2m] = zuletzt('m2', K.monatPlus(m, -1)), [gm] = zuletzt('gdp', K.monatPlus(m, -4), 3), [mm, mmf] = zuletzt('mmf', K.monatPlus(m, -5), 3);
+      const m2y = yoy('m2', m2m), gy = yoy('gdp', gm);
+      const n = nl(m), n6 = nl(K.monatPlus(m, -6));
+      const kurs = px[m] || (m > letzterKurs ? px[letzterKurs] : null);
+      const [, eps] = zuletzt('eps', K.monatPlus(m, -3), 4);  /* Gewinne werden mit etwa 3 Monaten Verzug bekannt */
+      const ey = eps != null && kurs ? eps / kurs * 100 : zuletzt('ey', m, 2)[1];
+      out.push({ monat: m, liq_stand: by[m] && by[m].stand ? by[m].stand : null, m2_yoy: m2y, m2_stand: m2m, gdp_yoy: gy, gdp_stand: gm, ueber: m2y != null && gy != null ? m2y - gy : null,
+        nettoliq: n, nl6: n != null && n6 ? (n / n6 - 1) * 100 : null, mmf, mmf_stand: mm, reserve: mmf != null && kurs ? mmf / kurs : null,
+        ey, real10: rz[m] != null ? rz[m] : null, abstand: ey != null && rz[m] != null ? ey - rz[m] : null });
+    });
+    out.forEach((r, i) => {
+      if (r.reserve == null) return;
+      const w = out.slice(Math.max(0, i - 119), i + 1).filter((x) => x.reserve != null).map((x) => x.reserve);
+      r.reserve_pct = w.length >= 60 ? Math.round(w.filter((x) => x <= r.reserve).length / w.length * 100) : null;
+    });
+    return out;
+  };
+})();
+</script><script>
+dash.loader('kennzahlen', {
+  description: 'Entpackt die CSV-Ausgabe des ersten Reiters „Kennzahlen“ im Sheet „Kostolany-Daten“ (Base64 oder Text) und liest je Zeile Kennzahl und Wert; deutsche Dezimalkommas werden zu Zahlen.',
+  fn: (ctx) => window.K.kennzahlenCsv(ctx)
+});
+
+dash.loader('breite', {
+  description: 'Entpackt die CSV-Ausgabe des ersten Reiters „Kennzahlen“ im Sheet „Kostolany-Breite“ (RSP und SPY mit Vergleichskursen).',
+  fn: (ctx) => window.K.kennzahlenCsv(ctx)
+});
+
+dash.calc('breitelive', {
+  title: 'Marktbreite (aufbereitet)',
+  description: 'Relative Entwicklung des gleich gewichteten S&P 500 (RSP) gegen den normalen (SPY) über 20 und 63 Handelstage, in Prozent.',
+  inputs: ['breite'],
+  fn: (breite) => {
+    const v = {}, roh = {};
+    breite.forEach((r) => { v[r.kennzahl] = r.wert; roh[r.kennzahl] = r.roh; });
+    const rel = (a, a0, b, b0) => (a != null && a0 && b != null && b0 ? ((a / a0) / (b / b0) - 1) * 100 : null);
+    return [{ abruf: roh.abruf || null, rsp: v.rsp, spy: v.spy,
+      breite20: rel(v.rsp, v.rsp_vor20, v.spy, v.spy_vor20), breite3m: rel(v.rsp, v.rsp_vor63, v.spy, v.spy_vor63), breite1j: rel(v.rsp, v.rsp_vor252, v.spy, v.spy_vor252) }];
+  }
+});
+
+dash.calc('live', {
+  title: 'Live-Kennzahlen (aufbereitet)',
+  description: 'Werte aus dem Google Sheet als eine Zeile, mit abgeleiteten Größen wie Abstand zum Hoch und 3-Monats-Veränderungen.',
+  inputs: ['kennzahlen'],
+  fn: (kennzahlen) => {
+    const v = {};
+    kennzahlen.forEach((r) => { v[r.kennzahl] = r.wert; });
+    const roh = {}; kennzahlen.forEach((r) => { roh[r.kennzahl] = r.roh; });
+    const q = (a, b) => (a != null && b != null && b !== 0 ? (a / b - 1) * 100 : null);
+    return [{
+      abruf: roh.abruf || null, markt_datum: roh.abruf ? String(roh.abruf).slice(0, 10) : null,
+      sp500: v.sp500, sma50: v.sp500_sma50, sma200: v.sp500_sma200, sma200_vor20: v.sp500_sma200_vor20,
+      hoch52w: v.sp500_hoch52w, ret3m: q(v.sp500, v.sp500_vor63), ret1j: q(v.sp500, v.sp500_vor252),
+      abstand_hoch: q(v.sp500, v.sp500_hoch52w),
+      vix: v.vix, usdjpy: v.usdjpy, yen3m: q(v.usdjpy, v.usdjpy_vor63),
+      kredit3m: (v.hyg != null && v.ief != null && v.hyg_vor63 != null && v.ief_vor63 != null) ? ((v.hyg / v.ief) / (v.hyg_vor63 / v.ief_vor63) - 1) * 100 : null,
+      vol_ratio: (v.spy_vol20 != null && v.spy_vol200) ? v.spy_vol20 / v.spy_vol200 : null,
+      ret20: v.spy_ret20 != null ? v.spy_ret20 * 100 : null,
+      effr: v.effr, t_datum: window.K.serienDatum(v.t_datum, roh.t_datum), g3m: v.t_3m, g2y: v.t_2y, g10y: v.t_10y,
+      g3m6: v.t_3m_vor126, g2y6: v.t_2y_vor126, g10y6: v.t_10y_vor126,
+      r_datum: window.K.serienDatum(v.r_datum, roh.r_datum), r10: v.r_10y, r106: v.r_10y_vor126
+    }];
+  }
+});
+
+dash.calc('liqreihe', {
+  title: 'Liquidität je Monat',
+  description: 'Überschussliquidität (M2- minus BIP-Wachstum), Netto-Liquidität der Fed und ihre 6-Monats-Veränderung, Geldmarktfonds im Verhältnis zum S&P 500 (Perzentil über 10 Jahre), Gewinnrendite (Shiller-Gewinne mit 3 Monaten Verzug / Kurs) und Abstand zum Realzins; mit Veröffentlichungsverzug, damit kein Monat Daten nutzt, die es damals noch nicht gab.',
+  inputs: ['liquiditaet', 'kurse', 'historie'],
+  fn: (liquiditaet, kurse, historie) => window.K.liquiditaetReihe(liquiditaet, kurse, historie)
+});
+
+dash.calc('geldkomp', {
+  title: 'Faktor Geld – Komponenten mit Regeln',
+  description: 'Jede Komponente bekommt nach fester Regel −2 bis +2; Gewichte: Notenbank 2; Renditeabstand, Kredit, Überschuss- und Netto-Liquidität je 1; übrige 0,5.',
+  inputs: ['live', 'manuell', 'liqreihe'],
+  fn: (live, manuell, liqreihe) => window.KO_geld(live[0] || {}, window.K.aktuell(manuell), liqreihe[liqreihe.length - 1] || {})
+});
+
+dash.calc('psychkomp', {
+  title: 'Faktor Psychologie – Komponenten mit Regeln',
+  description: 'Kaufbereitschaft des Publikums, je Komponente −2 bis +2; die BofA-Fondsmanager zählen halb.',
+  inputs: ['live', 'manuell'],
+  fn: (live, manuell) => window.KO_psych(live[0] || {}, window.K.aktuell(manuell))
+});
+
+dash.calc('haendekomp', {
+  title: 'Hartgesottene vs. Zittrige – Komponenten mit Regeln',
+  description: 'Minus = Aktien bei Zittrigen (überkauft), Plus = bei Hartgesottenen (überverkauft); der Kreditabbau vom Rekord zählt halb.',
+  inputs: ['live', 'manuell', 'margin', 'breitelive'],
+  fn: (live, manuell, margin, breitelive) => window.KO_haende(live[0] || {}, window.K.aktuell(manuell), margin, breitelive[0] || {})
+});
+
+dash.calc('bewertung', {
+  title: 'Kostolany-Wertung je Faktor',
+  description: 'Gewichteter Mittelwert der Komponenten (−2 bis +2) mit Urteil.',
+  inputs: ['geldkomp', 'psychkomp', 'haendekomp'],
+  fn: (geldkomp, psychkomp, haendekomp) => [['Geld', geldkomp], ['Psychologie', psychkomp], ['Hände', haendekomp]].map(([faktor, r]) => {
+    const m = window.K.mittel(r);
+    const n = r.filter((x) => x.score != null).length;
+    return { faktor, mittel: m, mittel_txt: m == null ? '—' : (m > 0 ? '+' : '') + window.K.f(m, 2), urteil: window.K.urteil(faktor, m), komponenten: n + ' von ' + r.length };
+  })
+});
+
+dash.calc('extreme', {
+  title: 'Extrem-Messer (Panik und Euphorie)',
+  description: 'Panik- und Euphorie-Signale mit festen Schwellen.',
+  inputs: ['live', 'manuell', 'margin'],
+  fn: (live, manuell, margin) => window.KO_extreme(live[0] || {}, window.K.aktuell(manuell), margin)
+});
+
+dash.calc('extremsumme', {
+  title: 'Extrem-Messer – Summe',
+  description: 'Zahl der erfüllten Panik- und Euphorie-Signale.',
+  inputs: ['extreme'],
+  fn: (extreme) => [{ panik: extreme.filter((r) => r.zustand === 'Panik').length, euphorie: extreme.filter((r) => r.zustand === 'Euphorie').length, gesamt: extreme.length }]
+});
+
+dash.calc('ei', {
+  title: 'Ei-Phasen nach festen Punkteregeln',
+  description: 'Punkte je Phase aus Trend und Richtung der 200-Tage-Linie, Abstand zum Hoch, Marktbreite, Geld, Psychologie, Händen und Extrem-Messer; Prozent = Anteil an allen Punkten.',
+  inputs: ['live', 'bewertung', 'extremsumme', 'breitelive'],
+  fn: (live, bewertung, extremsumme, breitelive) => window.KO_ei(live[0] || {}, bewertung, extremsumme[0] || { panik: 0, euphorie: 0 }, breitelive[0] || {})
+});
+
+dash.calc('eiaktuell', {
+  title: 'Wahrscheinlichste Ei-Phase',
+  description: 'Die Phase mit den meisten Punkten.',
+  inputs: ['ei'],
+  fn: (ei) => {
+    if (!ei.length) return [];
+    const max = d3.max(ei, (r) => r.prozent);
+    const top = ei.filter((r) => r.prozent === max);
+    return [{ phase: top.map((r) => r.phase).join(' / '), name: top.map((r) => r.name).join(' / '), handlung: top.map((r) => r.handlung).join(' / '), prozent: max, gleichstand: top.length > 1 ? 'ja' : 'nein' }];
+  }
+});
+
+window.KO_kursCsv = ({ answer, items }) => {
+    const texte = [];
+    const sammle = (x, t) => { if (x == null || t > 6) return; if (typeof x === 'string') { texte.push(x); return; } if (Array.isArray(x)) { x.forEach((y) => sammle(y, t + 1)); return; } if (typeof x === 'object') Object.values(x).forEach((y) => sammle(y, t + 1)); };
+    sammle(answer, 0); sammle(items, 0);
+    let csv = null;
+    for (const t of texte) {
+      if (/^\uFEFF?Date,Close/m.test(t)) { csv = t; break; }
+      const b = t.replace(/\s/g, '');
+      if (b.length > 40 && /^[A-Za-z0-9+/=_-]+$/.test(b)) {
+        try { const txt = new TextDecoder('utf-8').decode(Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0))); if (/^\uFEFF?Date,Close/m.test(txt)) { csv = txt; break; } } catch (e) { /* kein Base64 */ }
+      }
+    }
+    if (!csv) throw new Error('Die Antwort enthält keine Kurstabelle. ' + (texte[0] || '').slice(0, 200));
+    const rows = [];
+    csv.split(/\r?\n/).slice(1).forEach((line) => {
+      const m = line.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})[^,]*,"?(-?[\d.]+(?:,\d+)?)"?/) || line.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[^,]*,"?(-?[\d.,]+)"?/);
+      if (!m) return;
+      const iso = line.includes('/') && !line.slice(0, 10).includes('.') ? m[3] + '-' + m[1].padStart(2, '0') + '-' + m[2].padStart(2, '0') : m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+      const close = window.K.num(m[4]);
+      if (close != null) rows.push({ woche: iso, close });
+    });
+    return { columns: ['woche', 'close'], rows };
+  };
+
+dash.loader('kurse', {
+  description: 'Liest die CSV-Ausgabe des Sheets „Kostolany-Kurse“: Wochenschlusskurse des S&P 500 (Datum im Format TT.MM.JJJJ, deutsche Dezimalkommas).',
+  fn: (ctx) => window.KO_kursCsv(ctx)
+});
+
+dash.loader('vixkurse', {
+  description: 'Liest die CSV-Ausgabe des Sheets „Kostolany-VIX“: Wochenschlüsse des VIX ab April 2004 (gleiches Format wie die S&P-Kurse).',
+  fn: (ctx) => window.KO_kursCsv(ctx)
+});
+
+dash.calc('zinsgeld', {
+  title: 'Zins-Geld monatlich seit 1996, ab 2007 auch mit Kredit',
+  description: 'Faktor Geld nur aus Zinsen (Notenbank, Anleihen, Kurve) je Monat, ab Mitte 2007 dieselbe Rechnung einschließlich Kredit (HYG/IEF über 3 Monate, Gewicht 1); dazu das Regime (über +0,4 positiv, unter −0,4 negativ) roh und bestätigt (ein Wechsel gilt erst nach zwei Monaten in Folge). Der laufende Monat kommt aus den Live-Daten.',
+  inputs: ['historie', 'live'],
+  fn: (historie, live) => window.K.regimeBestaetigt(window.K.zinsReihe(historie, live[0]), 'zinsgeld')
+});
+
+dash.calc('uhr', {
+  title: 'Kostolany-Uhr (9–12 Monate)',
+  description: 'Seit wann das bestätigte Zins-Geld-Regime besteht und wann die Psychologie laut Kostolany nachziehen sollte; ein noch unbestätigter Wechsel im laufenden Monat wird gesondert genannt.',
+  inputs: ['zinsgeld'],
+  fn: (zinsgeld) => {
+    const K = window.K;
+    if (!zinsgeld.length) return [];
+    const letzte = zinsgeld[zinsgeld.length - 1], reg = letzte.regime;
+    let i = zinsgeld.length - 1;
+    while (i > 0 && zinsgeld[i - 1].regime === reg) i--;
+    const seit = zinsgeld[i].monat;
+    return [{ regime: reg, seit, seit_txt: K.monatTxt(seit), monate: zinsgeld.length - i,
+      fenster_von: K.monatTxt(K.monatPlus(seit, 9)), fenster_bis: K.monatTxt(K.monatPlus(seit, 12)),
+      zinsgeld_txt: (letzte.zinsgeld > 0 ? '+' : '') + K.f(letzte.zinsgeld, 2),
+      hinweis: letzte.regime_roh !== reg ? 'Im laufenden Monat zeigt das Zins-Geld „' + letzte.regime_roh + '“; bestätigt ist der Wechsel erst, wenn es im nächsten Monat so bleibt.' : 'Bestätigt: Der Zustand hält seit mindestens zwei Monaten.' }];
+  }
+});
+
+dash.calc('diskrepanz', {
+  title: 'Diskrepanz zwischen Kurs und Geld',
+  description: 'Vergleicht den Faktor Geld mit dem Kurstrend des S&P 500 (200-Tage-Linie, 3 Monate).',
+  inputs: ['live', 'bewertung'],
+  fn: (live, bewertung) => {
+    const L = live[0] || {}, g = (bewertung.find((r) => r.faktor === 'Geld') || {}).mittel;
+    if (g == null || L.sp500 == null || L.sma200 == null) return [];
+    const ueber = L.sp500 > L.sma200, steigt = (L.ret3m || 0) > 0;
+    let lage, text;
+    if (g <= -0.4 && ueber && steigt) { lage = 'Warnung'; text = 'Kurse steigen gegen ein negatives Geld – laut Kostolany folgen sie dem Geld spätestens nach 9–12 Monaten.'; }
+    else if (g <= -0.4) { lage = 'Im Einklang (negativ)'; text = 'Die Kurse folgen dem negativen Geld bereits.'; }
+    else if (g >= 0.4 && !ueber) { lage = 'Chance'; text = 'Kurse fallen trotz positivem Geld – laut Kostolany die Kaufgelegenheit.'; }
+    else if (g >= 0.4) { lage = 'Im Einklang (positiv)'; text = 'Geld und Kurse zeigen beide nach oben.'; }
+    else { lage = 'Keine'; text = 'Das Geld ist neutral, eine Diskrepanz lässt sich nicht ablesen.'; }
+    return [{ lage, text, ueber200: ueber ? 'über' : 'unter', ret3m_txt: window.K.pct(L.ret3m) }];
+  }
+});
+
+
+dash.calc('korrekturen', {
+  title: 'Korrekturen ab 10 % seit 1996',
+  description: 'Hochs und Tiefs aus den Wochenschlusskursen des S&P 500: Hoch = höchster Schluss vor einem Rückgang um mindestens 10 %, Tief = tiefster Schluss, bis das Hoch zurückerobert ist oder der Index 20 % über dem Tief steht. Große, benannte Wendepunkte werden zugeordnet (bis 45 Tage Abstand).',
+  inputs: ['kurse', 'wendepunkte'],
+  fn: (kurse, wendepunkte) => {
+    const K = window.K;
+    return K.korrekturen(kurse).map((p) => {
+      const w = wendepunkte.find((x) => x.typ === p.typ && Math.abs(Date.parse(x.datum) - Date.parse(p.datum)) <= 45 * 86400000);
+      return Object.assign(p, { ereignis: (w ? w.ereignis + ', ' : '') + (p.typ === 'Hoch' ? 'Rückgang ' : 'Tief nach ') + K.pct(p.rueckgang, 0) + (p.offen ? ' bisher (offen)' : ''), gross: w ? 'ja' : 'nein' });
+    });
+  }
+});
+
+dash.calc('backtest', {
+  title: 'Rückwärtstest an allen Korrekturen ab 10 %',
+  description: 'Drei Prüfungen je Wendepunkt: (1) Schnitt des Zins-Geldes im Jahr davor (13 Monate bis zum Wendepunkt), (2) Schnitt 9–12 Monate davor (Kostolanys Verzögerung), (3) wie (1) einschließlich Kredit, ab 2008. Treffer, wenn der Schnitt vor einem Hoch unter null und vor einem Tief über null lag.',
+  inputs: ['zinsgeld', 'korrekturen'],
+  fn: (zinsgeld, korrekturen) => window.K.backtestZeilen(zinsgeld, korrekturen)
+});
+
+dash.calc('backtestsumme', {
+  title: 'Rückwärtstest – Trefferquoten',
+  description: 'Treffer je Prüfung über alle Korrekturen ab 10 % und nur über die großen, benannten Wendepunkte.',
+  inputs: ['backtest'],
+  fn: (backtest) => {
+    const alle = window.K.trefferSumme(backtest), gross = window.K.trefferSumme(backtest.filter((r) => r.gross === 'ja'));
+    return [Object.assign({}, alle, { gross_jahr_txt: gross.jahr_txt, gross_lag_txt: gross.lag_txt })];
+  }
+});
+
+dash.calc('regimerendite', {
+  title: 'S&P 500 nach Geld-Regime',
+  description: 'Kursveränderung des S&P 500 in den 6 und 12 Monaten nach jedem Monatsende, gruppiert nach dem Geld-Regime dieses Monats. Die 12-Monats-Fenster überlappen, die Monate sind also nicht unabhängig.',
+  inputs: ['zinsgeld', 'kurse'],
+  fn: (zinsgeld, kurse) => {
+    const K = window.K, px = K.monatsKurse(kurse);
+    const fwd = (m, n) => (px[m] && px[K.monatPlus(m, n)] ? (px[K.monatPlus(m, n)] / px[m] - 1) * 100 : null);
+    const basis = zinsgeld.map((r) => ({ r, r6: fwd(r.monat, 6), r12: fwd(r.monat, 12) })).filter((x) => x.r12 != null);
+    const varianten = [
+      ['Zins-Geld (seit 1996)', (x) => x.r.regime_roh],
+      ['Zins-Geld bestätigt', (x) => x.r.regime],
+      ['mit Kredit (seit 2007)', (x) => (x.r.geldkredit == null ? null : K.regime(x.r.geldkredit))]
+    ];
+    const out = [];
+    const zeile = (variante, regime, l) => {
+      if (!l.length) return;
+      const r12 = l.map((x) => x.r12), r6 = l.map((x) => x.r6).filter((v) => v != null);
+      out.push({ id: variante + '|' + regime, variante, regime, monate: l.length,
+        r6_txt: K.pct(d3.mean(r6)), r12_txt: K.pct(d3.mean(r12)), r12_median_txt: K.pct(d3.median(r12)),
+        anteil_pos: Math.round(l.filter((x) => x.r12 > 0).length / l.length * 100), r12: d3.mean(r12) });
+    };
+    zeile('alle Monate', 'alle', basis);
+    varianten.forEach(([name, f]) => ['negativ', 'neutral', 'positiv'].forEach((reg) => zeile(name, reg, basis.filter((x) => f(x) === reg))));
+    return out;
+  }
+});
+
+dash.calc('robustheit', {
+  title: 'Robustheit der Schwellen',
+  description: 'Alle Schwellen der Wertungsregeln um 20 % zum Neutralpunkt hin (empfindlicher) oder davon weg (träger) verschoben; fest bleiben die Umsatzregel, die Gewinnreaktion, der Extrem-Messer, die Ei-Regeln und die Urteilsgrenzen ±0,4 und ±1.',
+  inputs: ['live', 'manuell', 'margin', 'breitelive', 'historie', 'korrekturen', 'liqreihe'],
+  fn: (live, manuell, margin, breitelive, historie, korrekturen, liqreihe) => {
+    const K = window.K, L = live[0] || {}, M = K.aktuell(manuell), B = breitelive[0] || {}, Q = liqreihe[liqreihe.length - 1] || {}, EY = null;
+    const out = [];
+    try {
+      [[0.8, 'empfindlicher (Schwellen −20 %)'], [1, 'wie veröffentlicht'], [1.2, 'träger (Schwellen +20 %)']].forEach(([s, name]) => {
+        K.SKALA = s;
+        const g = K.mittel(window.KO_geld(L, M, Q, EY)), p = K.mittel(window.KO_psych(L, M)), h = K.mittel(window.KO_haende(L, M, margin, B));
+        const bew = [{ faktor: 'Geld', mittel: g }, { faktor: 'Psychologie', mittel: p }, { faktor: 'Hände', mittel: h }];
+        const ex = window.KO_extreme(L, M, margin);
+        const ei = window.KO_ei(L, bew, { panik: ex.filter((r) => r.zustand === 'Panik').length, euphorie: ex.filter((r) => r.zustand === 'Euphorie').length }, B);
+        const mx = d3.max(ei, (r) => r.prozent), top = ei.filter((r) => r.prozent === mx).map((r) => r.phase).join(' / ');
+        const bt = K.trefferSumme(K.backtestZeilen(K.regimeBestaetigt(K.zinsReihe(historie, L), 'zinsgeld'), korrekturen));
+        const t = (m, f) => (m == null ? '—' : (m > 0 ? '+' : '') + K.f(m, 2) + ' (' + K.urteil(f, m) + ')');
+        out.push({ id: String(s), variante: name, geld: t(g, 'Geld'), psych: t(p, 'Psychologie'), haende: t(h, 'Hände'), ei: top + ' ' + mx + ' %',
+          treffer_j: bt.jahr_txt, treffer_v: bt.lag_txt, u: [K.urteil('Geld', g), K.urteil('Psychologie', p), K.urteil('Hände', h), top].join('|') });
+      });
+    } finally { K.SKALA = 1; }
+    return out;
+  }
+});
+
+dash.calc('robustsumme', {
+  title: 'Robustheit – Fazit',
+  description: 'Ob die Urteile und die Ei-Phase in allen drei Varianten gleich bleiben.',
+  inputs: ['robustheit'],
+  fn: (robustheit) => {
+    if (!robustheit.length) return [];
+    const teile = ['Geld', 'Psychologie', 'Hände', 'Ei-Phase'], ref = robustheit.find((r) => r.id === '1').u.split('|');
+    const kippt = teile.filter((_, i) => robustheit.some((r) => r.u.split('|')[i] !== ref[i]));
+    return [{ text: kippt.length ? 'Empfindlich: ' + kippt.join(', ') + ' ändert sich, wenn man die Schwellen um 20 % verschiebt.' : 'Robust: Alle Urteile und die Ei-Phase bleiben bei ±20 % gleich.' }];
+  }
+});
+
+dash.calc('protokolltab', {
+  title: 'Live-Protokoll mit späterer Kursentwicklung',
+  description: 'Wöchentlich festgehaltene Urteile, wie sie damals berechnet wurden, und die Veränderung des S&P 500 seitdem (bis heute sowie nach 3, 6 und 12 Monaten, sobald verfügbar).',
+  inputs: ['protokoll', 'kurse', 'live'],
+  fn: (protokoll, kurse, live) => {
+    const K = window.K, k = kurse.slice().sort((a, b) => (a.woche < b.woche ? -1 : 1)), jetzt = (live[0] || {}).sp500;
+    const nach = (d, n) => { const ziel = K.monatPlus(d.slice(0, 7), n) + d.slice(7, 10); const r = k.find((x) => x.woche >= ziel); return r ? r.close : null; };
+    const f = (a, b) => (a != null && b ? K.pct((a / b - 1) * 100) : '—');
+    return protokoll.slice().sort((a, b) => (a.datum < b.datum ? 1 : -1)).map((p) => ({ datum: p.datum, datum_txt: K.datumTxt(p.datum),
+      geld: (p.geld > 0 ? '+' : '') + K.f(p.geld, 2), psychologie: (p.psychologie > 0 ? '+' : '') + K.f(p.psychologie, 2), haende: (p.haende > 0 ? '+' : '') + K.f(p.haende, 2),
+      ei: p.ei + (p.ei_prozent != null ? ' ' + p.ei_prozent + ' %' : ''), sp500: K.f(p.sp500, 0),
+      seither: f(jetzt, p.sp500), nach3: f(nach(p.datum, 3), p.sp500), nach6: f(nach(p.datum, 6), p.sp500), nach12: f(nach(p.datum, 12), p.sp500) }));
+  }
+});
+
+dash.calc('verlauf', {
+  title: 'Verlauf Psychologie und Hände (wöchentlich)',
+  description: 'Faktorwerte je wöchentlichem Eintrag mit denselben Regeln wie heute; fehlende Monatswerte werden aus der Vorwoche fortgeschrieben, Live-Werte (VIX, Umsatz, Marktbreite) gelten nur für den letzten Eintrag.',
+  inputs: ['manuell', 'margin', 'live', 'breitelive'],
+  fn: (manuell, margin, live, breitelive) => {
+    const K = window.K, rows = K.fortschreiben(manuell);
+    return rows.map((M, i) => {
+      const letzt = i === rows.length - 1;
+      const L = letzt ? (live[0] || {}) : { vix: M.vix != null ? M.vix : null };
+      const p = K.mittel(window.KO_psych(L, M)), h = K.mittel(window.KO_haende(L, M, margin, letzt ? (breitelive[0] || {}) : {}));
+      return { datum: M.datum, psychologie: p, haende: h };
+    });
+  }
+});
+
+dash.calc('frische', {
+  title: 'Datenfrische',
+  description: 'Zählt die Komponenten, deren Stand älter ist als für ihre Quelle üblich (z. B. wöchentliche Werte über 10 Tage, Monatswerte über 40–60 Tage).',
+  inputs: ['geldkomp', 'psychkomp', 'haendekomp'],
+  fn: (geldkomp, psychkomp, haendekomp) => {
+    const alle = geldkomp.concat(psychkomp, haendekomp).filter((r) => r.score != null);
+    const alt = alle.filter((r) => r.veraltet === 'ja');
+    return [{ veraltet: alt.length, gesamt: alle.length,
+      text: alt.length ? alt.length + ' von ' + alle.length + ' Werten sind veraltet: ' + alt.map((r) => r.komponente.split(':')[0].split(' (')[0]).join(', ') + '.' : 'Alle ' + alle.length + ' Werte sind aktuell.' }];
+  }
+});
+
+dash.calc('termine', {
+  title: 'Nächste Datentermine',
+  description: 'Anstehende Veröffentlichungen, die eine Komponente verändern können, ab heute sortiert; „ungefähr“ heißt, die Quelle nennt kein festes Datum.',
+  inputs: ['termindaten'],
+  fn: (termindaten) => {
+    const K = window.K, heute = K.heute();
+    return termindaten.filter((r) => r.datum >= heute).sort((a, b) => (a.datum < b.datum ? -1 : 1)).slice(0, 10)
+      .map((r) => ({ id: r.datum + ' ' + r.ereignis, datum: r.datum, datum_txt: K.datumTxt(r.datum) + (r.ungefaehr ? ' (ca.)' : ''), ereignis: r.ereignis, betrifft: r.betrifft,
+        in_tagen: Math.round((Date.parse(r.datum) - Date.parse(heute)) / 86400000) }));
+  }
+});
+
+dash.calc('geldtest', {
+  title: 'Was Geld und Liquidität historisch bedeuteten',
+  description: 'S&P 500 in den 12 Monaten nach jedem Monatsende, gruppiert nach dem damaligen Zustand eines Maßes. Kurse ohne Dividenden; die 12-Monats-Fenster überlappen, die Monate sind keine unabhängigen Beobachtungen. „heute“ markiert die Gruppe des aktuellen Monats.',
+  inputs: ['zinsgeld', 'liqreihe', 'kurse'],
+  fn: (zinsgeld, liqreihe, kurse) => {
+    const K = window.K, px = K.monatsKurse(kurse), zg = {}, lq = {};
+    zinsgeld.forEach((r) => { zg[r.monat] = r; }); liqreihe.forEach((r) => { lq[r.monat] = r; });
+    const monate = Object.keys(px).sort(), jetzt = monate[monate.length - 1];
+    const sma10 = (m) => { const l = d3.range(10).map((i) => px[K.monatPlus(m, -i)]); return l.some((x) => x == null) ? null : d3.mean(l); };
+    const basis = monate.map((m) => {
+      const f = px[K.monatPlus(m, 12)], z = zg[m], z6 = zg[K.monatPlus(m, -6)], s = sma10(m);
+      return { m, f12: f ? (f / px[m] - 1) * 100 : null, z: z ? z.zinsgeld : null, d6: z && z6 ? z.zinsgeld - z6.zinsgeld : null,
+        trend: s == null ? null : px[m] > s, q: lq[m] || {} };
+    });
+    const heute = basis.find((b) => b.m === jetzt) || {};
+    const gruppen = [
+      ['Überschussliquidität (Pp.)', (b) => b.q.ueber, [[-99, -1, 'unter −1'], [-1, 1, '−1 bis +1'], [1, 99, 'über +1']]],
+      ['Netto-Liquidität über 6 Monate (%)', (b) => b.q.nl6, [[-99, -2, 'schrumpft ≥ 2 %'], [-2, 2, 'etwa gleich'], [2, 999, 'wächst ≥ 2 %']]],
+      ['Geldmarktfonds im Verhältnis zum S&P 500 (Perzentil)', (b) => b.q.reserve_pct, [[0, 20, 'wenig (≤ 20.)'], [20, 80, 'mittel'], [80, 101, 'viel (≥ 80.)']]],
+      ['Gewinnrendite minus Realzins (Pp.)', (b) => b.q.abstand, [[-99, 2, 'unter 2'], [2, 4, '2 bis 4'], [4, 99, 'über 4']]],
+      ['Wende des Zins-Geldes über 6 Monate', (b) => b.d6, [[-99, -0.75, 'dreht nach unten'], [-0.75, 0.75, 'seitwärts'], [0.75, 99, 'dreht nach oben']]],
+      ['Zins-Geld und Kurstrend', (b) => (b.z == null || b.trend == null ? null : (b.z <= -0.4 ? 0 : b.z >= 0.4 ? 2 : 1) * 2 + (b.trend ? 1 : 0)),
+        [[0, 0.5, 'Geld negativ, Kurs unter 10-Monats-Linie'], [0.5, 1.5, 'Geld negativ, Kurs über Linie'], [1.5, 2.5, 'Geld neutral, Kurs unter Linie'], [2.5, 3.5, 'Geld neutral, Kurs über Linie'], [3.5, 4.5, 'Geld positiv, Kurs unter Linie'], [4.5, 5.5, 'Geld positiv, Kurs über Linie']]],
+      ['Zins-Geld 1996–2010', (b) => (b.m < '2011' ? b.z : null), [[-99, -0.4, 'negativ'], [-0.4, 0.4, 'neutral'], [0.4, 99, 'positiv']]],
+      ['Zins-Geld 2011–2026', (b) => (b.m >= '2011' ? b.z : null), [[-99, -0.4, 'negativ'], [-0.4, 0.4, 'neutral'], [0.4, 99, 'positiv']]]
+    ];
+    const out = [];
+    gruppen.forEach(([name, f, stufen]) => {
+      const hv = f(heute);
+      stufen.forEach(([lo, hi, lab]) => {
+        const l = basis.filter((b) => b.f12 != null && f(b) != null && f(b) >= lo && f(b) < hi).map((b) => b.f12);
+        out.push({ id: name + '|' + lab, mass: name, zustand_txt: lab, monate: l.length,
+          r12_txt: l.length ? K.pct(d3.mean(l)) : '—', r12_median_txt: l.length ? K.pct(d3.median(l)) : '—',
+          anteil_pos: l.length ? Math.round(l.filter((x) => x > 0).length / l.length * 100) : null, r12: l.length ? d3.mean(l) : null,
+          heute: hv != null && hv >= lo && hv < hi && !/1996|2011/.test(name) ? 'heute' : '' });
+      });
+    });
+    return out;
+  }
+});
+
+dash.calc('kernfrage', {
+  title: 'Kernfrage: Ist genug Geld da, und sind Aktien attraktiv?',
+  description: 'Fasst die Liquiditätsmaße (Überschussliquidität, Netto-Liquidität, Geldmarktfonds), den Renditeabstand und das Panik-Signal (VIX ≥ 30 und ≥ 15 % unter dem Hoch) zusammen und nennt, was in vergleichbarer Lage (Zins-Geld und Kurstrend) historisch folgte.',
+  inputs: ['geldkomp', 'geldtest', 'panikwochen', 'paniktest'],
+  fn: (geldkomp, geldtest, panikwochen, paniktest) => {
+    const pw = panikwochen[panikwochen.length - 1] || {}, beide = paniktest.find((r) => r.zustand_txt === 'beide') || {};
+    const K = window.K, liq = geldkomp.filter((r) => ['ueberschuss', 'nettoliq', 'reserve'].includes(r.id));
+    const ml = K.mittel(liq), ra = geldkomp.find((r) => r.id === 'renditeabstand') || {};
+    const lage = geldtest.find((r) => r.mass === 'Zins-Geld und Kurstrend' && r.heute === 'heute');
+    return [{ liquiditaet: ml == null ? '—' : ml >= 0.4 ? 'reichlich' : ml <= -0.4 ? 'knapp' : 'ausreichend, aber kein Rückenwind',
+      liquiditaet_txt: liq.map((r) => r.komponente.split(':')[0].split(' (')[0] + ' ' + r.score_txt).join(' · '),
+      attraktiv: ra.score == null ? 'noch kein Wert (Sheet Kostolany-Bewertung)' : ra.score >= 1 ? 'attraktiv' : ra.score <= -1 ? 'unattraktiv' : 'gleichwertig',
+      attraktiv_txt: ra.wert || '—',
+      panik: pw.panik == null ? '—' : pw.panik === 2 ? 'ja – beide Panik-Signale' : pw.panik === 1 ? 'teilweise – ein Panik-Signal' : 'nein',
+      panik_txt: pw.vix == null ? '—' : 'VIX ' + K.f(pw.vix, 1) + ', S&P 500 ' + K.f(pw.abstand, 1) + ' % unter dem 52-Wochen-Hoch (Woche bis ' + K.datumTxt(pw.woche) + '). Nach Wochen mit beiden Signalen stieg der S&P 500 seit 2005 im Schnitt um ' + (beide.r12_txt || '—') + ' in 52 Wochen (' + (beide.anteil_pos != null ? beide.anteil_pos : '—') + ' % im Plus).',
+      vergleich: lage ? lage.zustand_txt + ': danach im Schnitt ' + lage.r12_txt + ' in 12 Monaten (Median ' + lage.r12_median_txt + ', ' + lage.anteil_pos + ' % im Plus, ' + lage.monate + ' Monate seit 1996).' : '—' }];
+  }
+});
+
+dash.calc('panikwochen', {
+  title: 'Panik- und Euphorie-Signale je Woche seit 2004',
+  description: 'Je Wochenschluss: VIX ≥ 30 und S&P 500 ≥ 15 % unter dem 52-Wochen-Hoch als Panik-Signale; VIX ≤ 13 und höchstens 2 % unter dem Hoch nach +20 % in einem Jahr als Euphorie-Signale; dazu die Kursveränderung der folgenden 52 Wochen.',
+  inputs: ['kurse', 'vixkurse'],
+  fn: (kurse, vixkurse) => {
+    const k = kurse.slice().sort((a, b) => (a.woche < b.woche ? -1 : 1)), vx = {};
+    vixkurse.forEach((r) => { vx[r.woche] = r.close; });
+    return k.map((r, i) => {
+      const v = vx[r.woche];
+      if (v == null || i < 52) return null;
+      const hoch = d3.max(k.slice(i - 51, i + 1), (x) => x.close), dd = (1 - r.close / hoch) * 100, j1 = (r.close / k[i - 52].close - 1) * 100;
+      const panik = (v >= 30 ? 1 : 0) + (dd >= 15 ? 1 : 0), euphorie = (v <= 13 ? 1 : 0) + (dd <= 2 && j1 >= 20 ? 1 : 0);
+      return { woche: r.woche, vix: v, abstand: dd, panik, euphorie, f52: k[i + 52] ? (k[i + 52].close / r.close - 1) * 100 : null };
+    }).filter((r) => r);
+  }
+});
+
+dash.calc('paniktest', {
+  title: 'Panik und Euphorie – was danach folgte',
+  description: 'S&P 500 in den 52 Wochen nach jeder Woche, gruppiert nach der Zahl der Panik- bzw. Euphorie-Signale; „heute“ markiert die aktuelle Woche.',
+  inputs: ['panikwochen'],
+  fn: (panikwochen) => {
+    const K = window.K, heute = panikwochen[panikwochen.length - 1] || {}, out = [];
+    const zeile = (mass, lab, f) => {
+      const l = panikwochen.filter((r) => r.f52 != null && f(r)).map((r) => r.f52);
+      out.push({ id: mass + '|' + lab, mass, zustand_txt: lab, wochen: l.length, r12_txt: l.length ? K.pct(d3.mean(l)) : '—', r12_median_txt: l.length ? K.pct(d3.median(l)) : '—',
+        anteil_pos: l.length ? Math.round(l.filter((x) => x > 0).length / l.length * 100) : null, heute: f(heute) ? 'heute' : '' });
+    };
+    const p = 'Panik-Signale (VIX ≥ 30, ≥ 15 % unter Hoch)', e = 'Euphorie-Signale (VIX ≤ 13, nahe Hoch nach +20 %)';
+    zeile(p, 'keins', (r) => r.panik === 0); zeile(p, 'eins', (r) => r.panik === 1); zeile(p, 'beide', (r) => r.panik === 2);
+    zeile(e, 'keins', (r) => r.euphorie === 0); zeile(e, 'mindestens eins', (r) => r.euphorie >= 1);
+    return out;
+  }
+});
+
+dash.calc('panikwende', {
+  title: 'Panik an Tiefs, Euphorie an Hochs',
+  description: 'Je Wendepunkt seit Mitte 2005: gab es in den 4 Wochen vor bis 4 Wochen nach dem Tief ein Panik-Signal, bzw. in den 8 Wochen vor einem Hoch ein Euphorie-Signal?',
+  inputs: ['panikwochen', 'korrekturen'],
+  fn: (panikwochen, korrekturen) => {
+    const K = window.K;
+    if (!panikwochen.length) return [];
+    const start = panikwochen[0].woche;
+    return korrekturen.filter((p) => p.datum >= start).map((p) => {
+      const t = Date.parse(p.datum), w = 7 * 86400000;
+      const fenster = p.typ === 'Tief' ? panikwochen.filter((r) => Date.parse(r.woche) >= t - 4 * w && Date.parse(r.woche) <= t + 4 * w)
+        : panikwochen.filter((r) => Date.parse(r.woche) >= t - 8 * w && Date.parse(r.woche) <= t);
+      const sig = p.typ === 'Tief' ? d3.max(fenster, (r) => r.panik) : d3.max(fenster, (r) => r.euphorie);
+      return { datum: p.datum, datum_txt: K.datumTxt(p.datum), typ: p.typ, ereignis: p.ereignis, vix_max: fenster.length ? K.f(p.typ === 'Tief' ? d3.max(fenster, (r) => r.vix) : d3.min(fenster, (r) => r.vix), 1) : '—',
+        signal: fenster.length ? (sig > 0 ? 'ja' : 'nein') : '—' };
+    });
+  }
+});
+
+dash.calc('panikwendesumme', {
+  title: 'Panik und Euphorie an Wendepunkten – Trefferquote',
+  description: 'Anteil der Tiefs mit Panik-Signal und der Hochs mit vorangehendem Euphorie-Signal.',
+  inputs: ['panikwende'],
+  fn: (panikwende) => {
+    const z = (typ) => { const l = panikwende.filter((r) => r.typ === typ && r.signal !== '—'); return l.filter((r) => r.signal === 'ja').length + ' von ' + l.length; };
+    return [{ tiefs: z('Tief'), hochs: z('Hoch') }];
+  }
+});
+</script><script>
+function koRow(el) {
+  const d = dash.data(el.dataset.source);
+  if (d.status !== 'ok') return { d, row: null };
+  let row = null;
+  if (el.dataset.where) {
+    const [k, v] = el.dataset.where.split('=');
+    row = d.data.find((r) => String(r[decodeURIComponent(k)]) === decodeURIComponent(v)) || null;
+  } else row = d.data[Number(el.dataset.row || 0)] || null;
+  return { d, row };
+}
+
+dash.draw('val', (el) => {
+  const { d, row } = koRow(el);
+  if (d.status === 'loading') { el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const v = row ? row[el.dataset.field] : null;
+  el.textContent = v != null && v !== '' ? String(v) : '—';
+});
+
+dash.draw('sw', (el) => { el.style.background = dash.colors[Number(el.dataset.i)]; });
+
+dash.draw('skala', (el) => {
+  const d = dash.data('bewertung');
+  el.replaceChildren();
+  const card = el.closest('.ko-card');
+  if (d.status !== 'ok') return;
+  const row = d.data.find((r) => r.faktor === el.dataset.faktor);
+  if (!row || row.mittel == null) return;
+  if (card) { card.classList.remove('ko-neg', 'ko-pos', 'ko-neu'); card.classList.add(window.K.klasse(row.mittel)); }
+  const w = el.clientWidth || 200;
+  const x = d3.scaleLinear().domain([-2, 2]).range([6, w - 6]);
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', 22).attr('role', 'img').attr('aria-label', 'Position auf der Skala von minus 2 bis plus 2');
+  svg.append('line').attr('x1', x(-2)).attr('x2', x(2)).attr('y1', 11).attr('y2', 11).style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 4).style('stroke-linecap', 'round');
+  [-0.4, 0.4].forEach((t) => svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 6).attr('y2', 16).style('stroke', 'var(--cds-chart-axis)'));
+  const col = row.mittel <= -0.4 ? 'var(--color-bad)' : (row.mittel >= 0.4 ? 'var(--color-ok)' : 'var(--color-warn)');
+  svg.append('circle').attr('cx', x(row.mittel)).attr('cy', 11).attr('r', 6).style('fill', col);
+});
+
+dash.draw('takeaway', (el) => {
+  const b = dash.data('bewertung'), e = dash.data('eiaktuell'), dk = dash.data('diskrepanz');
+  if (b.status !== 'ok' || e.status !== 'ok' || !b.data.length || !e.data.length) { el.textContent = '—'; return; }
+  const g = b.data.find((r) => r.faktor === 'Geld'), p = b.data.find((r) => r.faktor === 'Psychologie'), h = b.data.find((r) => r.faktor === 'Hände');
+  const ph = e.data[0];
+  let formel;
+  if (g.mittel == null) formel = 'der Faktor Geld lässt sich gerade nicht berechnen';
+  else if (g.mittel <= -0.4 && p.mittel != null && p.mittel <= -0.4) formel = 'beide Faktoren im negativen Bereich – nach Kostolanys Formel ein Umfeld für fallende Kurse';
+  else if (g.mittel >= 0.4 && p.mittel != null && p.mittel >= 0.4) formel = 'beide Faktoren im positiven Bereich – nach Kostolanys Formel ein Umfeld für steigende Kurse';
+  else if (g.mittel <= -0.4) formel = 'das entscheidende Geld ist negativ, die Psychologie nicht – eher schwache Börse, die Stimmung dürfte dem Geld folgen';
+  else if (g.mittel >= 0.4) formel = 'das entscheidende Geld ist positiv – die Psychologie dürfte nachziehen';
+  else formel = 'kein Faktor eindeutig – lustlose Seitwärtsbörse';
+  let s = 'Faktor Geld ' + g.urteil + ', Psychologie ' + p.urteil + ': ' + formel + '. Die Aktien sind ' + h.urteil + '. Wahrscheinlichste Phase im Ei: ' + ph.phase + ' (' + ph.name + ') – Kostolany würde: ' + ph.handlung + '.';
+  if (dk.status === 'ok' && dk.data.length && dk.data[0].lage === 'Warnung') s += ' Achtung: ' + dk.data[0].text;
+  el.textContent = s;
+});
+
+dash.draw('tabelle', (tbody) => {
+  const ds = tbody.dataset.ds, d = dash.data(ds), table = tbody.closest('table');
+  const ths = Array.from(table.querySelectorAll('th'));
+  const cols = ths.map((th) => th.dataset.field), labels = ths.map((th) => th.textContent);
+  const key = table.dataset.rowKey;
+  tbody.replaceChildren();
+  if (d.status !== 'ok') {
+    const tr = tbody.insertRow(), td = tr.insertCell(); td.colSpan = cols.length;
+    td.textContent = d.status === 'error' ? 'Diese Tabelle konnte nicht geladen werden.' : '—';
+    return;
+  }
+  d.data.forEach((r) => {
+    const tr = tbody.insertRow();
+    tr.setAttribute('data-key', encodeURIComponent(String(r[key])));
+    cols.forEach((c, ci) => {
+      const td = tr.insertCell(); td.setAttribute('data-label', labels[ci]);
+      const v = r[c];
+      const chip = (txt, cls) => { const s = document.createElement('span'); s.className = 'ko-chip ' + cls; s.textContent = txt; td.appendChild(s); };
+      if (c === 'score_txt') { const n = r.score; chip(String(v), n == null ? 'ko-neu' : n < 0 ? 'ko-neg' : n > 0 ? 'ko-pos' : 'ko-neu'); td.className = 'ko-num'; }
+      else if (c === 'treffer' || c === 'treffer_lag' || c === 'treffer_kredit') chip(String(v), v === 'ja' ? 'ko-pos' : v === 'nein' ? 'ko-neg' : 'ko-neu');
+      else if (c === 'stand_txt' && r.veraltet === 'ja') chip(String(v), 'ko-neg');
+      else if (c === 'zustand') chip(String(v), v === 'Panik' ? 'ko-neg' : v === 'Euphorie' ? 'ko-pos' : 'ko-neu');
+      else if (c === 'heute' && v) chip(String(v), 'ko-neu');
+      else {
+        td.textContent = v == null ? '' : String(v);
+        if (c === 'regel') td.className = 'ko-regel';
+        if (['punkte', 'prozent', 'gewicht_txt', 'geld_monat', 'schnitt12', 'schnitt_lag', 'schnitt_kredit', 'monate_neg', 'monate_pos', 'datum_txt', 'phase', 'in_tagen', 'stand_txt', 'monate', 'r6_txt', 'r12_txt', 'r12_median_txt', 'anteil_pos', 'seither', 'nach3', 'nach6', 'nach12', 'sp500', 'geld', 'psychologie', 'haende', 'treffer_lag'].includes(c)) td.className = 'ko-num';
+      }
+    });
+  });
+});
+</script>
+
+<script>
+dash.draw('matrix', (el) => {
+  el.replaceChildren();
+  const d = dash.data('bewertung');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Konnte nicht geladen werden.' : '—'; return; }
+  const g = d.data.find((r) => r.faktor === 'Geld'), p = d.data.find((r) => r.faktor === 'Psychologie');
+  if (!g || !p || g.mittel == null || p.mittel == null) return;
+  const w = el.clientWidth || 300, size = Math.min(w, 340), m = { l: 26, r: 8, t: 8, b: 26 };
+  const inner = size - m.l - m.r;
+  const x = d3.scaleLinear().domain([-2, 2]).range([m.l, m.l + inner]);
+  const y = d3.scaleLinear().domain([-2, 2]).range([m.t + inner, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${size} ${size}`).style('max-width', size + 'px').attr('role', 'img').attr('aria-label', 'Matrix aus Faktor Geld und Psychologie mit der heutigen Position');
+  const q = [
+    { x0: 0, x1: 2, y0: 0, y1: 2, t: 'Große Hausse', c: 'var(--color-ok)' },
+    { x0: -2, x1: 0, y0: -2, y1: 0, t: 'Große Baisse', c: 'var(--color-bad)' },
+    { x0: -2, x1: 0, y0: 0, y1: 2, t: 'Lustlos', c: 'var(--cds-chart-muted)' },
+    { x0: 0, x1: 2, y0: -2, y1: 0, t: 'Lustlos', c: 'var(--cds-chart-muted)' }
+  ];
+  svg.selectAll('rect').data(q).join('rect').attr('x', (o) => x(o.x0)).attr('y', (o) => y(o.y1)).attr('width', (o) => x(o.x1) - x(o.x0)).attr('height', (o) => y(o.y0) - y(o.y1)).style('fill', (o) => o.c).style('opacity', 0.14);
+  svg.selectAll('text.q').data(q).join('text').attr('class', 'q').attr('x', (o) => x((o.x0 + o.x1) / 2)).attr('y', (o) => y(o.y1) + 16).attr('text-anchor', 'middle').text((o) => o.t);
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', y(-2)).attr('y2', y(2)).style('stroke', 'var(--cds-chart-axis)');
+  svg.append('line').attr('x1', x(-2)).attr('x2', x(2)).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  svg.append('text').attr('x', m.l + inner).attr('y', size - 6).attr('text-anchor', 'end').text('Faktor Geld →');
+  svg.append('text').attr('transform', `translate(14, ${m.t + inner}) rotate(-90)`).attr('text-anchor', 'start').text('Psychologie →');
+  svg.append('circle').attr('cx', x(g.mittel)).attr('cy', y(p.mittel)).attr('r', 7).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').style('stroke-width', 2);
+  svg.append('text').attr('x', x(g.mittel) + 10).attr('y', y(p.mittel) + 4).text('heute');
+});
+
+dash.draw('ei', (el) => {
+  el.replaceChildren();
+  const d = dash.data('ei');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Konnte nicht geladen werden.' : '—'; return; }
+  const w = el.clientWidth || 300, h = 260;
+  const cx = w / 2, cy = h / 2, ry = 98, rx = Math.min(ry * 0.78, w / 2 - 82);
+  const ang = { A1: [90, 150], A2: [150, 210], A3: [210, 270], B1: [270, 330], B2: [330, 390], B3: [390, 450] };
+  const pt = (a, k) => [cx + rx * k * Math.cos(a * Math.PI / 180), cy + ry * k * Math.sin(a * Math.PI / 180)];
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', 'Ei des Kostolany mit Punkteanteil je Phase');
+  const maxP = d3.max(d.data, (r) => Number(r.prozent)) || 1;
+  const tip = d3.select(el).append('div').attr('class', 'ko-tip').style('opacity', 0);
+  d.data.forEach((r) => {
+    const a = ang[r.phase]; if (!a) return;
+    const pts = d3.range(a[0], a[1] + 0.1, 3).map((t) => pt(t, 1));
+    const p = Number(r.prozent), col = r.phase[0] === 'A' ? dash.colors[0] : dash.colors[1];
+    svg.append('path').attr('d', d3.line()(pts)).style('fill', 'none').style('stroke', col).style('stroke-width', p === maxP ? 14 : 9).style('opacity', 0.18 + 0.82 * (p / maxP))
+      .on('mousemove', (ev) => { const [mx, my] = d3.pointer(ev, el); tip.style('opacity', 1).style('left', Math.max(0, Math.min(mx + 10, w - 180)) + 'px').style('top', (my - 30) + 'px').text(r.phase + ' ' + r.name + ': ' + p + ' %'); })
+      .on('mouseleave', () => tip.style('opacity', 0));
+    const mid = (a[0] + a[1]) / 2, ra = mid * Math.PI / 180;
+    const lp = [cx + (rx + 34) * Math.cos(ra), cy + (ry + 16) * Math.sin(ra)];
+    svg.append('text').attr('x', lp[0]).attr('y', lp[1] + 4).attr('text-anchor', 'middle').style('font-weight', p === maxP ? 700 : 400).text(r.phase + (p ? ' ' + p + ' %' : ''));
+    if (p === maxP) {
+      const mp = pt(mid, 1);
+      svg.append('circle').attr('cx', mp[0]).attr('cy', mp[1]).attr('r', 6).style('fill', 'var(--color-fg)');
+    }
+  });
+  const tops = d.data.filter((r) => Number(r.prozent) === maxP);
+  svg.append('text').attr('x', cx).attr('y', cy - 4).attr('text-anchor', 'middle').style('font-size', 'var(--cds-font-size-title)').style('fill', 'var(--color-fg)').text(tops.map((r) => r.phase).join(' / '));
+  svg.append('text').attr('x', cx).attr('y', cy + 18).attr('text-anchor', 'middle').text(tops.length > 1 ? 'Gleichstand' : (tops[0].handlung.length > 14 && rx < 70 ? tops[0].handlung.split(',')[0] : tops[0].handlung));
+  const top = pt(270, 1), bot = pt(90, 1);
+  svg.append('text').attr('x', top[0]).attr('y', top[1] - 12).attr('text-anchor', 'middle').text('X Hoch');
+  svg.append('text').attr('x', bot[0]).attr('y', bot[1] + 22).attr('text-anchor', 'middle').text('Y Tief');
+});
+</script>
+
+<script>
+window.koLineChart = function (el, rows, xKey, series, opts) {
+  el.replaceChildren();
+  const w = el.clientWidth || 300, h = opts.h || 240;
+  const parse = opts.parse || d3.utcParse('%Y-%m-%d');
+  const data = rows.map((r) => Object.assign({}, r, { _x: parse(r[xKey]) })).filter((r) => r._x).sort((a, b) => a._x - b._x);
+  if (!data.length) { el.textContent = '—'; return; }
+  const fmtY = opts.fmtY;
+  const vals = data.flatMap((r) => series.map((s) => r[s.key])).filter((v) => v != null).map(Number);
+  const yMin = opts.y0 != null ? opts.y0 : d3.min(vals), yMax = opts.y1 != null ? opts.y1 : d3.max(vals);
+  const pad = opts.y0 != null ? 0 : (yMax - yMin) * 0.1 || 1;
+  const y = d3.scaleLinear().domain([yMin - pad, yMax + (opts.y1 != null ? 0 : pad)]);
+  if (opts.y0 == null) y.nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', opts.label);
+  const probe = svg.append('text').text(fmtY(y.domain()[1]));
+  const lw = Math.max(probe.node().getComputedTextLength() || 30, (svg.append('text').text(fmtY(y.domain()[0])).node().getComputedTextLength() || 30));
+  svg.selectAll('text').remove();
+  const m = { l: lw + 10, r: 16, t: 14, b: 24 };
+  const x = d3.scaleUtc().domain(d3.extent(data, (r) => r._x)).range([m.l, w - m.r]);
+  y.range([h - m.b, m.t]);
+  if (opts.bands) opts.bands.forEach((b) => svg.append('rect').attr('x', m.l).attr('width', w - m.l - m.r).attr('y', y(Math.min(b.to, y.domain()[1]))).attr('height', Math.max(0, y(Math.max(b.from, y.domain()[0])) - y(Math.min(b.to, y.domain()[1])))).style('fill', b.color).style('opacity', 0.1));
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 90))).tickFormat(opts.fmtX || d3.utcFormat('%d.%m.'))).call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(fmtY).tickSize(-(w - m.l - m.r))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  (opts.refs || []).forEach((rf) => {
+    svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(rf.value)).attr('y2', y(rf.value)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    if (rf.label) svg.append('text').attr('x', w - m.r).attr('y', y(rf.value) - 4).attr('text-anchor', 'end').text(rf.label);
+  });
+  let letzteX = -Infinity, ebene = 0;
+  (opts.marks || []).slice().sort((a, b) => a.x - b.x).forEach((mk) => {
+    const xv = x(mk.x); if (xv < m.l || xv > w - m.r) return;
+    ebene = xv - letzteX < 16 ? ebene + 1 : 0;
+    letzteX = xv;
+    svg.append('line').attr('x1', xv).attr('x2', xv).attr('y1', m.t).attr('y2', h - m.b).style('stroke', mk.color).style('stroke-dasharray', '2 2').style('opacity', 0.8);
+    svg.append('text').attr('x', xv + (ebene ? 3 : 0)).attr('y', m.t - 3 + ebene * 13).attr('text-anchor', ebene ? 'start' : 'middle').style('fill', mk.color).text(mk.label);
+  });
+  series.forEach((s, i) => {
+    const line = d3.line().defined((r) => r[s.key] != null).x((r) => x(r._x)).y((r) => y(Number(r[s.key])));
+    svg.append('path').datum(data).attr('d', line).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', opts.thin ? 1.5 : 2);
+    if (!opts.noDots) svg.selectAll('circle.s' + i).data(data.filter((r) => r[s.key] != null)).join('circle').attr('class', 's' + i).attr('cx', (r) => x(r._x)).attr('cy', (r) => y(Number(r[s.key]))).attr('r', 3).style('fill', dash.colors[i]);
+  });
+  const tip = d3.select(el).append('div').attr('class', 'ko-tip').style('opacity', 0);
+  const fmtD = opts.fmtTip || d3.utcFormat('%d.%m.%Y');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', w - m.l - m.r).attr('height', h - m.t - m.b).style('fill', 'transparent')
+    .on('mousemove touchstart', (ev) => {
+      const [mx] = d3.pointer(ev, svg.node());
+      const t = x.invert(mx);
+      const r = data.reduce((a, b) => (Math.abs(b._x - t) < Math.abs(a._x - t) ? b : a));
+      tip.style('opacity', 1).text(fmtD(r._x) + ' · ' + series.map((s) => s.name + ' ' + (r[s.key] == null ? '—' : fmtY(Number(r[s.key])))).join(' · '));
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(x(r._x) - tw / 2, w - tw)) + 'px').style('top', '0px');
+    })
+    .on('mouseleave', () => tip.style('opacity', 0));
+};
+
+dash.draw('zinsgeld', (el) => {
+  const d = dash.data('zinsgeld'), wp = dash.data('wendepunkte');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Diese Grafik konnte nicht geladen werden.' : '—'; return; }
+  const marks = wp.status === 'ok' ? wp.data.map((r) => ({ x: d3.utcParse('%Y-%m-%d')(r.datum), label: r.typ === 'Hoch' ? 'H' : 'T', color: r.typ === 'Hoch' ? 'var(--color-bad)' : 'var(--color-ok)' })) : [];
+  window.koLineChart(el, d.data.map((r) => Object.assign({}, r, { tag: r.monat + '-15' })), 'tag', [{ key: 'zinsgeld', name: 'nur Zinsen' }, { key: 'geldkredit', name: 'mit Kredit' }], {
+    fmtY: (v) => (v > 0 ? '+' : '') + window.K.f(v, 1), y0: -2, y1: 2, noDots: true, thin: true, h: 260, marks,
+    refs: [{ value: 0 }], bands: [{ from: 0.4, to: 2, color: 'var(--color-ok)' }, { from: -2, to: -0.4, color: 'var(--color-bad)' }],
+    fmtX: d3.utcFormat('%Y'), fmtTip: d3.utcFormat('%m/%Y'),
+    label: 'Zins-Geld je Monat seit 1996 mit großen Hochs und Tiefs des S&P 500'
+  });
+});
+
+dash.draw('wochen', (el) => {
+  const d = dash.data('verlauf');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Diese Grafik konnte nicht geladen werden.' : '—'; return; }
+  window.koLineChart(el, d.data, 'datum', [{ key: 'psychologie', name: 'Psychologie' }, { key: 'haende', name: 'Hände' }], {
+    fmtY: (v) => (v > 0 ? '+' : '') + window.K.f(v, 1), y0: -2, y1: 2, refs: [{ value: 0 }],
+    label: 'Psychologie und Hände je wöchentlichem Eintrag'
+  });
+});
+
+dash.draw('aaii', (el) => {
+  const d = dash.data('aaii');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Diese Grafik konnte nicht geladen werden.' : '—'; return; }
+  window.koLineChart(el, d.data, 'woche', [{ key: 'bullen', name: 'Bullen' }, { key: 'baeren', name: 'Bären' }], {
+    fmtY: (v) => window.K.f(v, 0) + ' %', y0: 20, label: 'AAII-Umfrage: Anteil Bullen und Bären je Woche' });
+});
+
+dash.draw('margin', (el) => {
+  el.replaceChildren();
+  const d = dash.data('margin');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Diese Grafik konnte nicht geladen werden.' : '—'; return; }
+  const rows = d.data.slice().sort((a, b) => (a.monat < b.monat ? -1 : 1));
+  const w = el.clientWidth || 300, h = 240, m = { l: 44, r: 8, t: 10, b: 30 };
+  const x = d3.scaleBand().domain(rows.map((r) => r.monat)).range([m.l, w - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Number(r.mrd)) * 1.08]).nice().range([h - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', 'FINRA Margin Debt in Milliarden Dollar je Monat');
+  const lab = (mo) => { const [yy, mm] = mo.split('-'); return mm + '/' + yy.slice(2); };
+  const step = Math.ceil(rows.length / Math.max(2, Math.floor(w / 46)));
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.monat).filter((_, i) => i % step === 0)).tickFormat(lab)).call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(window.K.loc.format(',.0f')).tickSize(-(w - m.l - m.r))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  const maxV = d3.max(rows, (r) => Number(r.mrd));
+  const tip = d3.select(el).append('div').attr('class', 'ko-tip').style('opacity', 0);
+  svg.selectAll('rect.bar').data(rows).join('rect').attr('class', 'bar').attr('x', (r) => x(r.monat)).attr('width', x.bandwidth()).attr('y', (r) => y(Number(r.mrd))).attr('height', (r) => y(0) - y(Number(r.mrd)))
+    .style('fill', (r) => (Number(r.mrd) === maxV ? 'var(--cds-chart-status-critical)' : dash.colors[0]))
+    .on('mousemove touchstart', (ev, r) => {
+      tip.style('opacity', 1).text(lab(r.monat) + ': ' + window.K.f(Number(r.mrd), 0) + ' Mrd. $' + (Number(r.mrd) === maxV ? ' (Rekord)' : ''));
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(x(r.monat) - tw / 2, w - tw)) + 'px').style('top', '0px');
+    }).on('mouseleave', () => tip.style('opacity', 0));
+});
+</script>

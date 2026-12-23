@@ -1,0 +1,10 @@
+kennzahl,wert,erlaeuterung,,Quellen: Google Finance. Reiter „Kredit“: Wochenschlusskurse HYG und IEF seit 2007 für den Rückwärtstest.
+abruf,2026-12-22 22:25,Zeitpunkt der Berechnung im Sheet,,
+rsp,"214,52",RSP: S&P 500 gleich gewichtet (ETF),,
+spy,"728,7",SPY: S&P 500 nach Börsenwert (ETF),,
+rsp_vor20,"212,82",RSP vor 20 Handelstagen,,
+spy_vor20,"722,29",SPY vor 20 Handelstagen,,
+rsp_vor63,"211,31",RSP vor 63 Handelstagen,,
+spy_vor63,"767,81",SPY vor 63 Handelstagen,,
+rsp_vor252,"192,88",RSP vor 252 Handelstagen,,
+spy_vor252,"680,59",SPY vor 252 Handelstagen,,
