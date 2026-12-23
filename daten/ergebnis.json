@@ -357,7 +357,7 @@
      "status": "aktuell",
      "hinweis": null,
      "ersatz": false,
-     "x": 1.9880395904695147,
+     "x": 1.981100534307334,
      "einheit": "%"
     }
    ],
@@ -11653,7 +11653,7 @@
  "sektoren": 7,
  "tag": "22.12.2026",
  "heute": "2026-12-23",
- "erstellt": "2026-12-23T06:34:04.891Z",
+ "erstellt": "2026-12-23T07:20:43.449Z",
  "rang": {
   "fuehrend": "B1",
   "zweite": "B2",
@@ -11703,7 +11703,9 @@
   "Wichtigster Grund: 3 bis unter 10 % unter dem Hoch (S&P 500 bei 7.318, 6,4 % unter dem Hoch).",
   "Größter Widerspruch: Marktbreite ist günstig (+0,40), der Faktor Geld aber negativ (−1,06)."
  ],
- "fehler": [],
+ "fehler": [
+  "Protokoll nicht geschrieben: Die Woche ist noch nicht abgeschlossen"
+ ],
  "protokoll": [],
  "phasenInfo": {
   "A1": [
