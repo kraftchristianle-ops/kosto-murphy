@@ -13,7 +13,7 @@ def ema(a, n):
 w = []
 for r in list(csv.reader(open('daten/mb/kurse.csv')))[1:]:
     if len(r) > 1 and r[1]: w.append(z(r[1]))
-g, v = col('gewinner'), col('verlierer'); net = [1000 * (a - b) / (a + b) for a, b in zip(g, v)]
+g, v = col('gewinner'), col('verlierer'); net = [1000 * (a - b) / (a + b) for a, b in zip(g, v) if a + b]  # Tage ohne Daten (0/0) überspringen
 ax, bx = ema(w, 12), ema(w, 26); mac = [a - b for a, b in zip(ax, bx)]
 d = [b - a for a, b in zip(w, w[1:])]; up = m([max(x, 0) for x in d[:14]]); dn = m([max(-x, 0) for x in d[:14]])
 for x in d[14:]: up = (up * 13 + max(x, 0)) / 14; dn = (dn * 13 + max(-x, 0)) / 14

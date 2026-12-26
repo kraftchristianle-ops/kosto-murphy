@@ -4,5 +4,36 @@
   "datum": "2026-12-18",
   "quelle": "Marktbeobachter"
  },
- "zeilen": []
+ "zeilen": [
+  {
+   "datum": "2026-12-23",
+   "berechnet": "2026-12-26T10:38",
+   "bereiche": {
+    "breite": 0.6,
+    "index": -0.6,
+    "stimmung": -0.6,
+    "intermarket": 0,
+    "trend": -0.17
+   },
+   "G": -0.94,
+   "P": 0.57,
+   "H": 0.15,
+   "H_ei": 0,
+   "phasen": {
+    "A1": 0,
+    "A2": 14.3,
+    "A3": 33.3,
+    "B1": 83.3,
+    "B2": 71.4,
+    "B3": 0
+   },
+   "fuehrend": "B1",
+   "abstand": 11.9,
+   "panik": false,
+   "bestaetigt": "B1",
+   "mb_phase": "A2 / B1",
+   "mb_datum": "2026-12-25",
+   "sp500": 7378.44
+  }
+ ]
 }

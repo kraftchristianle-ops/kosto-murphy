@@ -10,6 +10,17 @@
    "ei_prozent": 45,
    "sp500": 7301.33,
    "uhr": "negativ seit Mai 2026"
+  },
+  {
+   "datum": "2026-12-25",
+   "berechnet": "2026-12-26T08:53",
+   "geld": -0.94,
+   "psychologie": 0.57,
+   "haende": 0.15,
+   "ei": "A2 / B1",
+   "ei_prozent": 33,
+   "sp500": 7430.93,
+   "uhr": "negativ seit Mai 2026"
   }
  ],
  "meta": [
